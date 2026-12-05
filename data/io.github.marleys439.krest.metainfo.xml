@@ -26,7 +26,7 @@
     <p xml:lang="pt-BR">O KRest é inspirado no Bruno e não tem vínculo com ele.</p>
   </description>
   <launchable type="desktop-id">io.github.marleys439.krest.desktop</launchable>
-  <url type="homepage">https://marleys439.github.io/</url>
+  <url type="homepage">https://marleys439.github.io/krest/</url>
   <url type="bugtracker">https://github.com/MarleyS439/krest/issues</url>
   <url type="vcs-browser">https://github.com/MarleyS439/krest</url>
   <screenshots>

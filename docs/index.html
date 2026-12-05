@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KRest — Native HTTP/REST API client for KDE Plasma</title>
+  <meta name="description" content="KRest is a lightweight HTTP/REST API client for KDE Plasma. Organize requests in collections, switch environments, reuse values with {{variables}} and import or export Bruno, Postman and OpenAPI collections. No account, no telemetry." />
+  <link rel="canonical" href="https://marleys439.github.io/krest/" />
+  <meta name="theme-color" content="#1d99f3" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1e20" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KRest" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:url" content="https://marleys439.github.io/krest/" />
+  <meta property="og:title" content="KRest — Native HTTP/REST API client for KDE Plasma" />
+  <meta property="og:description" content="Collections, environments and {{variables}}, highlighted JSON responses, and Bruno, Postman and OpenAPI import and export, in a client that follows your Plasma theme." />
+  <meta property="og:image" content="https://marleys439.github.io/krest/screenshots/main.png" />
+  <meta property="og:image:width" content="1152" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:image:alt" content="KRest with a GET request and its highlighted JSON response" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KRest — Native HTTP/REST API client for KDE Plasma" />
+  <meta name="twitter:description" content="Collections, environments and {{variables}}, highlighted JSON responses, and Bruno, Postman and OpenAPI import and export, in a client that follows your Plasma theme." />
+  <meta name="twitter:image" content="https://marleys439.github.io/krest/screenshots/main.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/krest.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Plasma Top Panel -->
+  <header class="plasma-panel" role="banner">
+    <div class="container panel-inner">
+      <a href="#top" class="brand" aria-label="KRest home">
+        <img src="assets/krest.svg" alt="KRest" width="28" height="28" class="brand-icon" />
+        <span class="brand-name">KRest</span>
+        <span class="badge-plasma" data-i18n="panelBadge">KDE Plasma 6</span>
+      </a>
+
+      <nav class="panel-nav" aria-label="Primary navigation">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#formats" data-i18n="navFormats">Formats</a>
+        <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+        <a href="#requirements" data-i18n="navReq">Requirements</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="https://marleys439.github.io/" data-i18n="navApps">More apps</a>
+      </nav>
+
+      <div class="panel-actions">
+        <button id="langToggle" type="button" class="breeze-toolbtn" title="Switch language / Trocar idioma" aria-label="Switch language">
+          <span class="toolbtn-label" id="langLabel">PT</span>
+        </button>
+        <button id="themeToggle" type="button" class="breeze-toolbtn" title="Toggle Breeze Light/Dark" aria-label="Toggle Breeze Light/Dark">
+          <svg id="themeIconSun" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg id="themeIconMoon" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span class="toolbtn-label" id="themeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/MarleyS439/krest" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-ghost">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <img src="assets/krest.svg" alt="" width="16" height="16" />
+            <span data-i18n="heroKicker">HTTP/REST API client · native on KDE Plasma</span>
+          </div>
+          <h1 data-i18n="heroTitle">Test your APIs in a client that feels like part of Plasma</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Organize requests in collections, switch between environments, reuse values with {{variables}}, and import or export Bruno, Postman and OpenAPI collections. KRest uses your Plasma theme, icons and fonts, in Breeze Light and Breeze Dark. No account and no telemetry.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#install" class="breeze-btn breeze-btn-primary">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="ctaInstall">Install</span>
+            </a>
+            <a href="https://github.com/MarleyS439/krest" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">
+              <span data-i18n="ctaSource">Source code</span>
+            </a>
+          </div>
+
+          <ul class="tech-chips" aria-label="Highlights">
+            <li class="chip"><span class="dot dot-blue"></span> Python · PyQt6 · Breeze</li>
+            <li class="chip"><span class="dot dot-green"></span> Bruno · Postman · OpenAPI</li>
+            <li class="chip"><span class="dot dot-purple"></span> <span data-i18n="chipPrivacy">No account or telemetry</span></li>
+            <li class="chip"><span class="dot dot-orange"></span> <span data-i18n="chipLang">English &amp; Português</span></li>
+          </ul>
+        </div>
+
+        <!-- Breeze Window Frame -->
+        <div class="breeze-window" role="region" aria-label="KRest preview">
+          <div class="breeze-titlebar">
+            <div class="titlebar-left">
+              <img src="assets/krest.svg" alt="" width="18" height="18" />
+              <span class="titlebar-text">KRest</span>
+            </div>
+            <div class="titlebar-tabs" role="tablist" aria-label="App screens">
+              <button type="button" role="tab" aria-selected="true" class="win-tab active" data-screen="main" data-i18n="tabRequest">Request</button>
+              <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="body" data-i18n="tabBody">Body</button>
+              <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="environments" data-i18n="tabEnvs">Environments</button>
+            </div>
+            <div class="titlebar-buttons" aria-hidden="true">
+              <span class="win-ctl win-min"></span>
+              <span class="win-ctl win-max"></span>
+              <span class="win-ctl win-close"></span>
+            </div>
+          </div>
+
+          <div class="breeze-viewport">
+            <button type="button" class="viewport-zoom" title="Enlarge screenshot" aria-label="Enlarge screenshot">
+              <img id="previewImage" data-shot="main" src="screenshots/main.png" width="1152" height="720" alt="KRest with collections in the sidebar, a GET request and its highlighted JSON response" />
+              <span class="zoom-pill" data-i18n="zoomHint">Click to enlarge</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="featEyebrow">What it does</span>
+          <h2 data-i18n="featTitle">Everything you need to build, send and organize requests</h2>
+          <p data-i18n="featSub">
+            Inspired by the usability of Bruno, made with Python and PyQt6 for the Plasma desktop. KRest is an independent project, not affiliated with or endorsed by Bruno.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="breeze-card accent-blue">
+            <div class="card-header">
+              <span class="card-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f1Title">Every Request Detail</h3>
+            </div>
+            <p data-i18n="f1Desc">
+              GET, POST, PUT, DELETE, PATCH, HEAD and OPTIONS. Query parameters in a table that stays in sync with the URL, and headers with presets for JSON, Bearer token, form encoding and CORS.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-purple">
+            <div class="card-header">
+              <span class="card-icon icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <h3 data-i18n="f2Title">Bodies &amp; Authentication</h3>
+            </div>
+            <p data-i18n="f2Desc">
+              JSON with highlighting, validation and Format JSON, form fields or raw text. Bearer token, Basic auth or API key, a timeout per request and a Verify SSL switch for self-signed certificates.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-orange">
+            <div class="card-header">
+              <span class="card-icon icon-orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 4H7a2 2 0 00-2 2v4l-2 2 2 2v4a2 2 0 002 2h2M15 4h2a2 2 0 012 2v4l2 2-2 2v4a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f3Title">Clear Responses</h3>
+            </div>
+            <p data-i18n="f3Desc">
+              Status, time and size at a glance. Pretty-printed JSON with search, wrapping and copy, plus response headers, cookies and a Raw / Diagnostics tab with the final URL and the headers that were really sent.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-green">
+            <div class="card-header">
+              <span class="card-icon icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f4Title">Collections &amp; Folders</h3>
+            </div>
+            <p data-i18n="f4Desc">
+              Nested folders in a sidebar with method badges and a filter by name or method. Right-click to add, duplicate, rename, delete or export.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-teal">
+            <div class="card-header">
+              <span class="card-icon icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <h3 data-i18n="f5Title">Environments &amp; Variables</h3>
+            </div>
+            <p data-i18n="f5Desc">
+              Local, Staging, Production: each environment has its own variables. Write {{name}} in the request and KRest fills in the value from the active environment when it is sent.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-indigo">
+            <div class="card-header">
+              <span class="card-icon icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18M10 8v10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <h3 data-i18n="f6Title">Native on Plasma</h3>
+            </div>
+            <p data-i18n="f6Desc">
+              Breeze style with your icons and fonts, in light and dark. Side-by-side or stacked layout, keyboard shortcuts, requests that run in the background and can be cancelled.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Variables Section -->
+    <section id="variables" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="varEyebrow">Environments &amp; variables</span>
+          <h2 data-i18n="varTitle">Write it once, switch environments in the toolbar</h2>
+          <p data-i18n="varSub">Create environments in Environments → Manage Environments… (Ctrl+E), each with its own variables, and pick the active one in the toolbar.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3 data-i18n="v1Title">Anywhere in the Request</h3>
+            <p data-i18n-html="v1Desc">Use <code>{{name}}</code> in the URL, query parameters, header names and values, authentication fields and body. Names may contain letters, digits, <code>_</code>, <code>-</code> and <code>.</code>.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="v2Title">Easy to Debug</h3>
+            <p data-i18n="v2Desc">Variables that are turned off or not defined are sent as written, so a missing one is easy to spot in the Raw / Diagnostics tab.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="v3Title">Ready After Import</h3>
+            <p data-i18n-html="v3Desc">Postman collection variables become an environment, and an OpenAPI server URL becomes <code>baseUrl</code>, so imported requests work right away.</p>
+          </div>
+        </div>
+
+        <div class="code-wrap" style="margin-top: 22px;">
+          <pre><code id="cmd-vars" data-i18n="varDemo">GET {{baseUrl}}/users?page=1
+Authorization: Bearer {{token}}
+
+# Sent with the "Local" environment active:
+GET http://127.0.0.1:8080/users?page=1
+Authorization: Bearer demo-token-123</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formats Section -->
+    <section id="formats" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="fmtEyebrow">Import &amp; export</span>
+          <h2 data-i18n="fmtTitle">Bring your Bruno, Postman and OpenAPI collections</h2>
+          <p data-i18n="fmtSub">File → Import Collection… (Ctrl+I) detects the format automatically. Imported collections and environments are added to the ones you already have.</p>
+        </div>
+
+        <div class="compat-table-wrap">
+          <table class="compat-table">
+            <thead>
+              <tr>
+                <th data-i18n="fColFormat">Format</th>
+                <th data-i18n="fColImport">Import</th>
+                <th data-i18n="fColExport">Export</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n-html="fRow1"><strong>Bruno</strong> collection folder as <code>.zip</code> (<code>.bru</code> or YAML files, including <code>environments/</code>)</td>
+                <td data-i18n="yes">Yes</td>
+                <td data-i18n="fRow1Exp">Yes, with environments</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="fRow2">Single <strong>Bruno</strong> request (<code>.bru</code>)</td>
+                <td data-i18n="yes">Yes</td>
+                <td data-i18n="no">No</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="fRow3"><strong>Bruno / OpenCollection</strong> YAML</td>
+                <td data-i18n="yes">Yes</td>
+                <td data-i18n="yes">Yes</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="fRow4"><strong>Postman</strong> Collection v2.0 / v2.1 (<code>.json</code>)</td>
+                <td data-i18n="fRow4Imp">Yes; collection variables become an environment</td>
+                <td data-i18n="fRow4Exp">Yes (v2.1)</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="fRow5"><strong>OpenAPI</strong> 3.x / <strong>Swagger</strong> 2.0 (<code>.json</code>, <code>.yaml</code>)</td>
+                <td data-i18n-html="fRow5Imp">Yes; the server URL becomes a <code>baseUrl</code> environment, example bodies are built from schemas, security schemes become auth with <code>{{token}}</code> / <code>{{apiKey}}</code></td>
+                <td data-i18n="fRow5Exp">Yes (OpenAPI 3.0, YAML or JSON)</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="fRow6"><strong>KRest</strong> JSON</td>
+                <td data-i18n="yes">Yes</td>
+                <td data-i18n="yes">Yes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" data-i18n="fmtNote">File → Export Collections… (Ctrl+Shift+E) exports everything; right-click a collection to export only that one.</p>
+      </div>
+    </section>
+
+    <!-- Shortcuts Section -->
+    <section id="shortcuts" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="kbEyebrow">Keyboard shortcuts</span>
+          <h2 data-i18n="kbTitle">Fast from the keyboard</h2>
+        </div>
+
+        <div class="compat-table-wrap">
+          <table class="compat-table">
+            <thead>
+              <tr>
+                <th data-i18n="kColKey">Shortcut</th>
+                <th data-i18n="kColAction">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Ctrl+N</code> / <code>Ctrl+Shift+N</code></td>
+                <td data-i18n="k1">New request / new collection</td>
+              </tr>
+              <tr>
+                <td data-i18n-html="k2Key"><code>Enter</code> in the URL field</td>
+                <td data-i18n="k2">Send the request</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl+E</code></td>
+                <td data-i18n="k3">Manage environments</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl+I</code> / <code>Ctrl+Shift+E</code></td>
+                <td data-i18n="k4">Import / export collections</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl+S</code></td>
+                <td data-i18n="k5">Save all</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl+F</code></td>
+                <td data-i18n="k6">Find in the response body</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl+L</code> / <code>Ctrl+B</code> / <code>Ctrl+Shift+R</code></td>
+                <td data-i18n="k7">Switch layout / show or hide collections / expand the response</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Section -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="privEyebrow">Privacy &amp; security</span>
+          <h2 data-i18n="privTitle">Your requests go only where you send them</h2>
+          <p data-i18n="privSub">Here is exactly where your data lives and what it means for your tokens and passwords.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3 data-i18n="p1Title">No Account, No Telemetry</h3>
+            <p data-i18n="p1Desc">There is no sign-in, no usage tracking and no update check. KRest only connects to the addresses of the requests you send.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p2Title">Plain Files in Your Home</h3>
+            <p data-i18n-html="p2Desc">Data is stored as plain JSON in <code>~/.local/share/krest</code> (<code>$XDG_DATA_HOME/krest</code>): collections, environments and session. The folder is created as <code>0700</code> and the files are written with mode <code>0600</code>.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p3Title">Secrets Are Not Encrypted</h3>
+            <p data-i18n-html="p3Desc">Tokens, passwords and API keys are saved as typed. Keep them in environment variables such as <code>{{token}}</code> rather than in each request, and protect your home folder, for example with disk encryption.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p4Title">Exports Include Secrets</h3>
+            <p data-i18n="p4Desc">Authentication fields are exported in every format, and the Bruno ZIP export also contains all environment values. Check an export before you share it.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p5Title">SSL Verified by Default</h3>
+            <p data-i18n="p5Desc">Certificates are checked on every request. Turn off Verify SSL only for servers you trust, such as a local server with a self-signed certificate.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p6Title">Uninstalling Keeps Your Data</h3>
+            <p data-i18n-html="p6Desc">Your collections and environments stay unless you confirm their removal, or run the uninstaller with <code>--purge</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section id="requirements" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="reqEyebrow">Requirements</span>
+          <h2 data-i18n="reqTitle">Python 3.9 or newer with PyQt6, requests and PyYAML</h2>
+          <p data-i18n="reqSub">If something is missing, the installer prints the exact command for your distribution.</p>
+        </div>
+
+        <div class="compat-table-wrap">
+          <table class="compat-table">
+            <thead>
+              <tr>
+                <th data-i18n="rColReq">Requirement</th>
+                <th data-i18n="rColDetails">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="rDeskLabel">Desktop</strong></td>
+                <td data-i18n="rDeskVal">Made for KDE Plasma 6. With the system packages, KRest uses your system's Qt and gets the Breeze style and Plasma integration.</td>
+              </tr>
+              <tr>
+                <td><strong>Arch Linux, CachyOS, EndeavourOS, Manjaro</strong></td>
+                <td><code>sudo pacman -S --needed python-pyqt6 python-requests python-yaml</code></td>
+              </tr>
+              <tr>
+                <td><strong>Debian, Ubuntu, KDE neon</strong></td>
+                <td><code>sudo apt install python3-pyqt6 python3-requests python3-yaml</code></td>
+              </tr>
+              <tr>
+                <td><strong>Fedora</strong></td>
+                <td><code>sudo dnf install python3-pyqt6 python3-requests python3-pyyaml</code></td>
+              </tr>
+              <tr>
+                <td><strong>openSUSE</strong></td>
+                <td><code>sudo zypper install python3-PyQt6 python3-requests python3-PyYAML</code></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="rVenvLabel">Without system packages</strong></td>
+                <td data-i18n-html="rVenvVal">With <code>--venv</code>, only the missing modules come from pip, into a private environment inside <code>~/.local/lib/krest</code>. A PyQt6 installed from pip brings its own Qt and looks less native.</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="rLangLabel">Language</strong></td>
+                <td data-i18n="rLangVal">English and Brazilian Portuguese. The interface follows the system language.</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="rLicLabel">License</strong></td>
+                <td data-i18n-html="rLicVal">Proprietary, free to download, install and use, by anyone, including companies, on any number of computers. Redistributing, selling or modifying it needs written permission. See the <a href="https://github.com/MarleyS439/krest/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Section -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="instEyebrow">Install</span>
+          <h2 data-i18n="instTitle">One command, and it asks before changing anything</h2>
+          <p data-i18n-html="instSub">
+            For the current user only, never with <code>sudo</code>: the app goes to <code>~/.local/lib/krest</code>, the <code>krest</code> command to <code>~/.local/bin</code>, and the menu entry, icon and translations to <code>~/.local/share</code>. Run it again to update.
+          </p>
+        </div>
+
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="Install methods">
+            <button type="button" role="tab" aria-selected="true" class="inst-tab active" data-install="script" data-i18n="tabScript">Install script</button>
+            <button type="button" role="tab" aria-selected="false" class="inst-tab" data-install="options" data-i18n="tabOptions">Options</button>
+            <button type="button" role="tab" aria-selected="false" class="inst-tab" data-install="source" data-i18n="tabSource">From source</button>
+          </div>
+
+          <div class="install-pane active" id="pane-script">
+            <div class="pane-head">
+              <div>
+                <h3 data-i18n="scriptTitle">Install with curl</h3>
+                <p data-i18n="scriptNote">It shows what it is going to do and asks for confirmation. Options go at the end: | bash -s -- --dry-run</p>
+              </div>
+              <a href="https://github.com/MarleyS439/krest/blob/main/install.sh" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary" data-i18n="btnReadScript">Read the script</a>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-script">curl -fsSL https://raw.githubusercontent.com/MarleyS439/krest/main/install.sh | bash</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-script" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+
+          <div class="install-pane" id="pane-options">
+            <div class="pane-head">
+              <div>
+                <h3 data-i18n="optionsTitle">Installer options</h3>
+                <p data-i18n-html="optionsNote"><code>--yes</code> skips the confirmation, <code>--uninstall --purge</code> also deletes your data, <code>--prefix DIR</code> installs under another folder and <code>--ref REF</code> picks a branch or tag.</p>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-options" data-i18n="cmdOptions"># Show every step without changing anything
+curl -fsSL https://raw.githubusercontent.com/MarleyS439/krest/main/install.sh | bash -s -- --dry-run
+
+# Install missing Python modules with pip into a private environment
+curl -fsSL https://raw.githubusercontent.com/MarleyS439/krest/main/install.sh | bash -s -- --venv
+
+# Remove KRest (your data is kept unless you confirm)
+curl -fsSL https://raw.githubusercontent.com/MarleyS439/krest/main/install.sh | bash -s -- --uninstall</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-options" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+
+          <div class="install-pane" id="pane-source">
+            <div class="pane-head">
+              <div>
+                <h3 data-i18n="sourceTitle">From the repository</h3>
+                <p data-i18n="sourceNote">Run it from the source tree, or install that checkout with the same installer. The license allows running the official, unmodified code for your own use.</p>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-source" data-i18n="cmdSource">git clone https://github.com/MarleyS439/krest.git
+cd krest
+python3 main.py           # run without installing
+./install.sh --dry-run    # see what installing this checkout would do
+./install.sh</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-source" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="plasma-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/krest.svg" alt="KRest" width="24" height="24" />
+        <span><strong>KRest</strong> · &copy; 2026 MarleyS439 · <span data-i18n="footLicense">Proprietary, free to download and use</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/MarleyS439/krest" target="_blank" rel="noopener noreferrer" data-i18n="footRepo">Repository</a>
+        <a href="https://github.com/MarleyS439/krest/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/MarleyS439/krest/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footLicenseLink">License</a>
+        <a href="https://marleys439.github.io/" data-i18n="footApps">All apps</a>
+      </div>
+      <p class="footer-note" data-i18n="footNote">KRest is an independent project, not made by KDE and not affiliated with Bruno. KDE® and Plasma® are trademarks of KDE e.V. Bruno, Postman and OpenAPI are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
