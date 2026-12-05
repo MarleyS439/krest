@@ -30,7 +30,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://marleys439.github.io/"
+Homepage = "https://marleys439.github.io/krest/"
 Source = "https://github.com/MarleyS439/krest"
 Issues = "https://github.com/MarleyS439/krest/issues"
 
