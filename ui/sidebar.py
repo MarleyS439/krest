@@ -1,6 +1,7 @@
 """
 Sidebar with Collections, Requests Tree, Filter and Bruno-like Badges.
 """
+import uuid
 from typing import List, Optional
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QTreeWidget, QTreeWidgetItem,
@@ -10,6 +11,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import pyqtSignal, Qt
 from PyQt6.QtGui import QIcon, QPainter, QColor, QFont, QPen
 
+from core.i18n import _
 from core.models import CollectionFolder, RequestItem
 from ui.theme import get_method_color, breeze_icon, create_tool_button
 
@@ -77,7 +79,7 @@ class Sidebar(QWidget):
 
         # Header bar
         header_layout = QHBoxLayout()
-        title_label = QLabel("Coleções")
+        title_label = QLabel(_("Collections"))
         title_font = title_label.font()
         title_font.setBold(True)
         title_label.setFont(title_font)
@@ -86,13 +88,13 @@ class Sidebar(QWidget):
         header_layout.addStretch()
 
         self.new_folder_btn = create_tool_button(
-            "folder-new", "Criar Nova Coleção / Pasta", fallback_icon="list-add"
+            "folder-new", _("Create New Collection"), fallback_icon="list-add"
         )
         self.new_folder_btn.clicked.connect(self._create_folder)
         header_layout.addWidget(self.new_folder_btn)
 
         self.new_req_btn = create_tool_button(
-            "document-new", "Criar Nova Requisição", fallback_icon="list-add"
+            "document-new", _("Create New Request"), fallback_icon="list-add"
         )
         self.new_req_btn.clicked.connect(self._create_request)
         header_layout.addWidget(self.new_req_btn)
@@ -101,7 +103,7 @@ class Sidebar(QWidget):
 
         # Search / Filter
         self.filter_edit = QLineEdit()
-        self.filter_edit.setPlaceholderText("Filtrar requisições...")
+        self.filter_edit.setPlaceholderText(_("Filter requests…"))
         self.filter_edit.setClearButtonEnabled(True)
         self.filter_edit.addAction(
             breeze_icon("edit-find"), QLineEdit.ActionPosition.LeadingPosition
@@ -127,15 +129,37 @@ class Sidebar(QWidget):
         self.refresh_tree()
 
     def refresh_tree(self):
+        """Rebuild the tree, keeping which folders are collapsed and the current request."""
+        collapsed = set()
+        current = self.tree.currentItem()
+        current_obj = current.data(0, Qt.ItemDataRole.UserRole) if current else None
+
+        def remember(item: QTreeWidgetItem):
+            if item.data(0, Qt.ItemDataRole.UserRole + 1) == "folder" and not item.isExpanded():
+                collapsed.add(id(item.data(0, Qt.ItemDataRole.UserRole)))
+            for i in range(item.childCount()):
+                remember(item.child(i))
+
+        def expand(item: QTreeWidgetItem):
+            if item.data(0, Qt.ItemDataRole.UserRole + 1) == "folder":
+                item.setExpanded(id(item.data(0, Qt.ItemDataRole.UserRole)) not in collapsed)
+            for i in range(item.childCount()):
+                expand(item.child(i))
+
+        for i in range(self.tree.topLevelItemCount()):
+            remember(self.tree.topLevelItem(i))
+
         self._rebuilding_tree = True
         try:
             self.tree.clear()
             for folder in self.collections:
                 folder_item = self._build_folder_item(folder)
                 self.tree.addTopLevelItem(folder_item)
-                folder_item.setExpanded(True)
+                expand(folder_item)
         finally:
             self._rebuilding_tree = False
+        if isinstance(current_obj, RequestItem):
+            self.select_request(current_obj)
 
     def _find_request_tree_item(self, req: RequestItem) -> Optional[QTreeWidgetItem]:
         def _visit(item: QTreeWidgetItem) -> Optional[QTreeWidgetItem]:
@@ -174,6 +198,7 @@ class Sidebar(QWidget):
             self._rebuilding_tree = True
             try:
                 self.tree.setCurrentItem(tree_item)
+                self.tree.scrollToItem(tree_item)
             finally:
                 self._rebuilding_tree = False
 
@@ -235,8 +260,8 @@ class Sidebar(QWidget):
         menu = QMenu(self)
 
         if not item:
-            menu.addAction(breeze_icon("folder-new"), "Nova Coleção", self._create_folder)
-            menu.addAction(QIcon.fromTheme("document-import"), "Importar Coleção...", self.import_requested.emit)
+            menu.addAction(breeze_icon("folder-new"), _("New Collection"), self._create_folder)
+            menu.addAction(QIcon.fromTheme("document-import"), _("Import Collection…"), self.import_requested.emit)
             menu.exec(self.tree.viewport().mapToGlobal(pos))
             return
 
@@ -244,21 +269,21 @@ class Sidebar(QWidget):
         item_type = item.data(0, Qt.ItemDataRole.UserRole + 1)
 
         if item_type == "folder":
-            menu.addAction(QIcon.fromTheme("document-new"), "Nova Requisição nesta Coleção", lambda: self._create_request_in_folder(data))
-            menu.addAction(QIcon.fromTheme("document-export"), "Exportar Coleção...", lambda: self.export_folder_requested.emit(data))
-            menu.addAction(QIcon.fromTheme("edit-rename"), "Renomear Coleção", lambda: self._rename_item(data, item))
+            menu.addAction(QIcon.fromTheme("document-new"), _("New Request in This Collection"), lambda: self._create_request_in_folder(data))
+            menu.addAction(QIcon.fromTheme("document-export"), _("Export Collection…"), lambda: self.export_folder_requested.emit(data))
+            menu.addAction(QIcon.fromTheme("edit-rename"), _("Rename Collection"), lambda: self._rename_item(data, item))
             menu.addSeparator()
-            menu.addAction(QIcon.fromTheme("edit-delete"), "Excluir Coleção", lambda: self._delete_folder(data))
+            menu.addAction(QIcon.fromTheme("edit-delete"), _("Delete Collection"), lambda: self._delete_folder(data))
         elif item_type == "request":
-            menu.addAction(QIcon.fromTheme("edit-copy"), "Duplicar Requisição", lambda: self._duplicate_request(data))
-            menu.addAction(QIcon.fromTheme("edit-rename"), "Renomear Requisição", lambda: self._rename_item(data, item))
+            menu.addAction(QIcon.fromTheme("edit-copy"), _("Duplicate Request"), lambda: self._duplicate_request(data))
+            menu.addAction(QIcon.fromTheme("edit-rename"), _("Rename Request"), lambda: self._rename_item(data, item))
             menu.addSeparator()
-            menu.addAction(QIcon.fromTheme("edit-delete"), "Excluir Requisição", lambda: self._delete_request(data))
+            menu.addAction(QIcon.fromTheme("edit-delete"), _("Delete Request"), lambda: self._delete_request(data))
 
         menu.exec(self.tree.viewport().mapToGlobal(pos))
 
     def _create_folder(self):
-        name, ok = QInputDialog.getText(self, "Nova Coleção", "Nome da Coleção:")
+        name, ok = QInputDialog.getText(self, _("New Collection"), _("Collection name:"))
         if ok and name.strip():
             new_folder = CollectionFolder(name=name.strip())
             self.collections.append(new_folder)
@@ -275,7 +300,7 @@ class Sidebar(QWidget):
         self._create_request_in_folder(target_folder)
 
     def _create_request_in_folder(self, folder: CollectionFolder):
-        name, ok = QInputDialog.getText(self, "Nova Requisição", "Nome da Requisição:", text="Nova Requisição")
+        name, ok = QInputDialog.getText(self, _("New Request"), _("Request name:"), text=_("New Request"))
         if ok and name.strip():
             new_req = RequestItem(name=name.strip(), method="GET", url="https://httpbin.org/get")
             folder.items.append(new_req)
@@ -284,45 +309,59 @@ class Sidebar(QWidget):
             self.request_selected.emit(new_req)
 
     def _rename_item(self, data_obj, tree_item):
-        name, ok = QInputDialog.getText(self, "Renomear", "Novo nome:", text=data_obj.name)
+        name, ok = QInputDialog.getText(self, _("Rename"), _("New name:"), text=data_obj.name)
         if ok and name.strip():
             data_obj.name = name.strip()
             tree_item.setText(0, data_obj.name)
             self.collections_changed.emit()
 
+    def _parent_list(self, obj) -> Optional[list]:
+        """Return the list (top level or a folder's items) that holds obj, at any depth."""
+        def visit(items: list) -> Optional[list]:
+            for child in items:
+                if child is obj:
+                    return items
+                if isinstance(child, CollectionFolder):
+                    found = visit(child.items)
+                    if found is not None:
+                        return found
+            return None
+        return visit(self.collections)
+
     def _duplicate_request(self, req: RequestItem):
-        for folder in self.collections:
-            if req in folder.items:
-                dup_req = RequestItem.from_dict(req.to_dict())
-                dup_req.name = f"{req.name} (Cópia)"
-                folder.items.append(dup_req)
-                self.refresh_tree()
-                self.collections_changed.emit()
-                self.request_selected.emit(dup_req)
-                break
+        parent = self._parent_list(req)
+        if parent is None:
+            return
+        dup_req = RequestItem.from_dict(req.to_dict())
+        dup_req.id = str(uuid.uuid4())
+        dup_req.name = _("{name} (Copy)").format(name=req.name)
+        parent.insert(parent.index(req) + 1, dup_req)
+        self.refresh_tree()
+        self.collections_changed.emit()
+        self.request_selected.emit(dup_req)
 
     def _delete_request(self, req: RequestItem):
         confirm = QMessageBox.question(
-            self, "Confirmar Exclusão",
-            f"Deseja excluir a requisição '{req.name}'?",
+            self, _("Confirm Deletion"),
+            _("Delete the request \"{name}\"?").format(name=req.name),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
         )
         if confirm == QMessageBox.StandardButton.Yes:
-            for folder in self.collections:
-                if req in folder.items:
-                    folder.items.remove(req)
-                    self.refresh_tree()
-                    self.collections_changed.emit()
-                    break
+            parent = self._parent_list(req)
+            if parent is not None:
+                parent.remove(req)
+                self.refresh_tree()
+                self.collections_changed.emit()
 
     def _delete_folder(self, folder: CollectionFolder):
         confirm = QMessageBox.question(
-            self, "Confirmar Exclusão",
-            f"Deseja excluir a coleção '{folder.name}' e todas as suas requisições?",
+            self, _("Confirm Deletion"),
+            _("Delete the collection \"{name}\" and all of its requests?").format(name=folder.name),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
         )
         if confirm == QMessageBox.StandardButton.Yes:
-            if folder in self.collections:
-                self.collections.remove(folder)
+            parent = self._parent_list(folder)
+            if parent is not None:
+                parent.remove(folder)
                 self.refresh_tree()
                 self.collections_changed.emit()

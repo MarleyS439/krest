@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=KRest
+Name[pt_BR]=KRest
+GenericName=REST API Client
+GenericName[pt_BR]=Cliente de API REST
+Comment=Build, send and organize HTTP requests with environments and variables
+Comment[pt_BR]=Crie, envie e organize requisições HTTP com ambientes e variáveis
+Exec=krest
+Icon=io.github.marleys439.krest
+Terminal=false
+Categories=Qt;KDE;Development;WebDevelopment;
+Keywords=http;rest;api;client;request;json;postman;bruno;openapi;
+Keywords[pt_BR]=http;rest;api;cliente;requisição;json;postman;bruno;openapi;
+StartupNotify=true
+SingleMainWindow=true

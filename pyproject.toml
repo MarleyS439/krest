@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "krest"
+version = "1.0.0"
+description = "Native HTTP/REST API client for KDE Plasma, inspired by Bruno (not affiliated)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-KRest-Proprietary"
+license-files = ["LICENSE"]
+authors = [{ name = "MarleyS439" }]
+keywords = ["http", "rest", "api", "client", "kde", "plasma", "qt"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: KDE",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "PyQt6>=6.4",
+    "requests>=2.25",
+    "PyYAML>=5.4",
+]
+
+[project.urls]
+Homepage = "https://marleys439.github.io/"
+Source = "https://github.com/MarleyS439/krest"
+Issues = "https://github.com/MarleyS439/krest/issues"
+
+[project.gui-scripts]
+krest = "main:main"
+
+# The supported way to install KRest is install.sh, which also installs the
+# desktop entry, icon, AppStream metadata and translations. This section only
+# keeps `pip install .` working for development.
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["core", "ui"]

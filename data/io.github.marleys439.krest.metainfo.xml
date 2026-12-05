@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.marleys439.krest</id>
+  <name>KRest</name>
+  <name xml:lang="pt-BR">KRest</name>
+  <summary>Native HTTP/REST API client for KDE Plasma</summary>
+  <summary xml:lang="pt-BR">Cliente de API HTTP/REST nativo para o KDE Plasma</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary=https://github.com/MarleyS439/krest/blob/main/LICENSE</project_license>
+  <description>
+    <p>KRest is a lightweight API client that looks and feels like the rest of your KDE Plasma desktop. Organize requests in collections, switch between environments and reuse values with {{variables}}.</p>
+    <p xml:lang="pt-BR">O KRest é um cliente de API leve, com a aparência do resto do seu desktop KDE Plasma. Organize requisições em coleções, alterne entre ambientes e reaproveite valores com variáveis {{nome}}.</p>
+    <p>Features:</p>
+    <p xml:lang="pt-BR">Recursos:</p>
+    <ul>
+      <li>Query parameters, headers, JSON, form and raw bodies, Bearer, Basic and API key authentication</li>
+      <li xml:lang="pt-BR">Parâmetros de URL, cabeçalhos, corpo JSON, formulário ou texto, autenticação Bearer, Basic e chave de API</li>
+      <li>Response viewer with status, time, size, highlighted JSON, headers, cookies and search</li>
+      <li xml:lang="pt-BR">Visualizador de respostas com status, tempo, tamanho, JSON destacado, cabeçalhos, cookies e busca</li>
+      <li>Import and export Bruno, Postman, OpenAPI and KRest JSON collections</li>
+      <li xml:lang="pt-BR">Importação e exportação de coleções Bruno, Postman, OpenAPI e KRest JSON</li>
+      <li>Follows the Plasma theme, Breeze Light and Breeze Dark</li>
+      <li xml:lang="pt-BR">Segue o tema do Plasma, Breeze Claro e Breeze Escuro</li>
+    </ul>
+    <p>KRest is inspired by Bruno and is not affiliated with it.</p>
+    <p xml:lang="pt-BR">O KRest é inspirado no Bruno e não tem vínculo com ele.</p>
+  </description>
+  <launchable type="desktop-id">io.github.marleys439.krest.desktop</launchable>
+  <url type="homepage">https://marleys439.github.io/</url>
+  <url type="bugtracker">https://github.com/MarleyS439/krest/issues</url>
+  <url type="vcs-browser">https://github.com/MarleyS439/krest</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A request and its JSON response</caption>
+      <caption xml:lang="pt-BR">Uma requisição e sua resposta JSON</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/krest/main/docs/screenshots/main.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Breeze Dark</caption>
+      <caption xml:lang="pt-BR">Breeze Escuro</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/krest/main/docs/screenshots/main-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Environments and variables</caption>
+      <caption xml:lang="pt-BR">Ambientes e variáveis</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/krest/main/docs/screenshots/environments.png</image>
+    </screenshot>
+  </screenshots>
+  <developer id="io.github.marleys439">
+    <name>MarleyS439</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>krest</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <releases>
+    <release version="1.0.0" date="2026-12-05">
+      <description>
+        <p>First public release: collections, environments and variables, Bruno, Postman and OpenAPI import and export, and an interface in English and Brazilian Portuguese that follows the system language.</p>
+        <p xml:lang="pt-BR">Primeira versão pública: coleções, ambientes e variáveis, importação e exportação Bruno, Postman e OpenAPI, e interface em inglês e português do Brasil que segue o idioma do sistema.</p>
+      </description>
+    </release>
+  </releases>
+</component>

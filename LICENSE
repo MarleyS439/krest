@@ -16,7 +16,8 @@ software.
       https://github.com/MarleyS439/krest;
    b) install and use the Software, for personal or professional purposes, on
       any number of computers;
-   c) run the official, unmodified source code for your own use only;
+   c) run the official, unmodified source code for your own use only, as
+      install.sh does;
    d) read the source code to understand how it works or to review its
       security.
 
@@ -87,7 +88,8 @@ código aberto.
       https://github.com/MarleyS439/krest;
    b) instalar e usar o Software, para fins pessoais ou profissionais, em
       quantos computadores quiser;
-   c) executar o código-fonte oficial, sem alterações, apenas para uso próprio;
+   c) executar o código-fonte oficial, sem alterações, apenas para uso próprio,
+      como faz o install.sh;
    d) ler o código-fonte para entender o funcionamento ou avaliar a segurança.
 
 2. O QUE NÃO É PERMITIDO

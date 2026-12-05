@@ -11,6 +11,7 @@ from requests.auth import HTTPBasicAuth
 
 from core.models import RequestItem, ResponseData
 from core.env_engine import EnvironmentEngine
+from core.i18n import _
 
 class HttpWorker(QThread):
     finished = pyqtSignal(ResponseData)
@@ -35,7 +36,7 @@ class HttpWorker(QThread):
             # 1. Resolve URL with environment variables
             raw_url = self.env_engine.interpolate(self.request_item.url).strip()
             if not raw_url:
-                self.error.emit("URL vazia. Por favor, informe uma URL válida.")
+                self.error.emit(_("The URL is empty. Please enter a valid URL."))
                 return
 
             if not raw_url.startswith(("http://", "https://")):
@@ -164,16 +165,16 @@ class HttpWorker(QThread):
 
         except requests.exceptions.Timeout:
             if not self._is_aborted:
-                self.error.emit(f"Tempo limite excedido ({self.timeout}s). O servidor demorou muito para responder.")
+                self.error.emit(_("Timed out after {seconds} s. The server took too long to respond.").format(seconds=self.timeout))
         except requests.exceptions.SSLError as e:
             if not self._is_aborted:
-                self.error.emit(f"Erro de certificado SSL: {str(e)}.\nVocê pode desativar a validação SSL nas opções da requisição se for um certificado auto-assinado.")
+                self.error.emit(_("SSL certificate error: {details}\nIf the server uses a self-signed certificate, you can turn off \"Verify SSL\" in the request options.").format(details=str(e)))
         except requests.exceptions.ConnectionError as e:
             if not self._is_aborted:
-                self.error.emit(f"Falha de conexão com o servidor: Não foi possível conectar ao host informado.\nDetalhes: {str(e)}")
+                self.error.emit(_("Could not connect to the server.\nDetails: {details}").format(details=str(e)))
         except Exception as e:
             if not self._is_aborted:
-                self.error.emit(f"Erro inesperado ao executar requisição: {str(e)}")
+                self.error.emit(_("Unexpected error while sending the request: {details}").format(details=str(e)))
         finally:
             if self._session:
                 self._session.close()

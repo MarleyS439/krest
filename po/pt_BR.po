@@ -1,0 +1,804 @@
+# Translations for KRest.
+# Copyright (C) 2026 MarleyS439. All rights reserved.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: krest\n"
+"PO-Revision-Date: 2026-12-05 00:00-0300\n"
+"Last-Translator: MarleyS439\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+
+#: core/http_engine.py:39
+msgid "The URL is empty. Please enter a valid URL."
+msgstr "A URL está vazia. Informe uma URL válida."
+
+#: core/http_engine.py:168
+#, python-brace-format
+msgid "Timed out after {seconds} s. The server took too long to respond."
+msgstr "Tempo limite excedido ({seconds} s). O servidor demorou muito para responder."
+
+#: core/http_engine.py:171
+#, python-brace-format
+msgid ""
+"SSL certificate error: {details}\n"
+"If the server uses a self-signed certificate, you can turn off \"Verify SSL\" in the request options."
+msgstr ""
+"Erro de certificado SSL: {details}\n"
+"Se o servidor usa um certificado autoassinado, desative \"Validar SSL\" nas opções da requisição."
+
+#: core/http_engine.py:174
+#, python-brace-format
+msgid ""
+"Could not connect to the server.\n"
+"Details: {details}"
+msgstr ""
+"Falha de conexão: não foi possível conectar ao servidor.\n"
+"Detalhes: {details}"
+
+#: core/http_engine.py:177
+#, python-brace-format
+msgid "Unexpected error while sending the request: {details}"
+msgstr "Erro inesperado ao executar a requisição: {details}"
+
+#: core/models.py:30 core/models.py:59 ui/sidebar.py:303 ui/sidebar.py:303
+msgid "New Request"
+msgstr "Nova Requisição"
+
+#: core/models.py:73 core/models.py:88 ui/sidebar.py:263 ui/sidebar.py:286
+msgid "New Collection"
+msgstr "Nova Coleção"
+
+#: core/models.py:102 core/models.py:116
+msgid "Environment"
+msgstr "Ambiente"
+
+#: core/portability.py:188 core/portability.py:364 core/portability.py:827 core/portability.py:897
+msgid "Request"
+msgstr "Requisição"
+
+#: core/portability.py:458
+msgid "Collection"
+msgstr "Coleção"
+
+#: core/portability.py:560 core/portability.py:1027 core/portability.py:1285
+msgid "KRest Collections"
+msgstr "Coleções KRest"
+
+#: core/portability.py:588
+msgid "The ZIP file is empty."
+msgstr "O arquivo ZIP está vazio."
+
+#: core/portability.py:819
+msgid "Folder"
+msgstr "Pasta"
+
+#: core/portability.py:911
+msgid "Postman Collection"
+msgstr "Coleção Postman"
+
+#: core/portability.py:920
+#, python-brace-format
+msgid "{name} (Variables)"
+msgstr "{name} (Variáveis)"
+
+#: core/portability.py:1447
+msgid "Invalid or unsupported file structure."
+msgstr "Estrutura de arquivo inválida ou não suportada."
+
+#: core/storage.py:132
+msgid "Quick Examples (HTTPBin & JSONPlaceholder)"
+msgstr "Exemplos Rápidos (HTTPBin & JSONPlaceholder)"
+
+#: core/storage.py:135
+msgid "Get Users (GET)"
+msgstr "Obter Usuários (GET)"
+
+#: core/storage.py:142
+msgid "Create Post (POST JSON)"
+msgstr "Criar Post (POST JSON)"
+
+#: core/storage.py:150
+msgid "Echo Headers (HTTPBin)"
+msgstr "Ecoar Cabeçalhos (HTTPBin)"
+
+#: core/storage.py:166
+msgid "Development (mock)"
+msgstr "Desenvolvimento (mock)"
+
+#: core/storage.py:173
+msgid "Production"
+msgstr "Produção"
+
+#: ui/env_dialog.py:20
+msgid "Manage Environments and Variables"
+msgstr "Gerenciar Ambientes e Variáveis"
+
+#: ui/env_dialog.py:39
+msgid "Environments:"
+msgstr "Ambientes:"
+
+#: ui/env_dialog.py:42
+msgid "Add New Environment"
+msgstr "Adicionar Novo Ambiente"
+
+#: ui/env_dialog.py:46
+msgid "Delete Selected Environment"
+msgstr "Excluir Ambiente Selecionado"
+
+#: ui/env_dialog.py:63
+msgid "Select an environment"
+msgstr "Selecione um ambiente"
+
+#: ui/env_dialog.py:69
+msgid "Add Variable"
+msgstr "Adicionar Variável"
+
+#: ui/env_dialog.py:69 ui/key_value_table.py:21 ui/request_panel.py:91 ui/request_panel.py:114 ui/response_panel.py:187 ui/response_panel.py:200
+msgid "Value"
+msgstr "Valor"
+
+#: ui/env_dialog.py:69
+msgid "Variable Name"
+msgstr "Nome da Variável"
+
+#: ui/env_dialog.py:82
+msgid "Save and Close"
+msgstr "Concluir e Salvar"
+
+#: ui/env_dialog.py:105
+msgid "No environment selected"
+msgstr "Nenhum ambiente selecionado"
+
+#: ui/env_dialog.py:110
+#, python-brace-format
+msgid "Variables of: {name}"
+msgstr "Variáveis de: {name}"
+
+#: ui/env_dialog.py:118
+msgid "Environment name:"
+msgstr "Nome do ambiente:"
+
+#: ui/env_dialog.py:118
+msgid "New Environment"
+msgstr "Novo Ambiente"
+
+#: ui/env_dialog.py:131
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: ui/env_dialog.py:132
+#, python-brace-format
+msgid "Remove the environment \"{name}\"?"
+msgstr "Deseja remover o ambiente \"{name}\"?"
+
+#: ui/key_value_table.py:20
+msgid "Key"
+msgstr "Chave"
+
+#: ui/key_value_table.py:32
+msgid "On"
+msgstr "Ativo"
+
+#: ui/key_value_table.py:46
+msgid "Add"
+msgstr "Adicionar"
+
+#: ui/key_value_table.py:50
+msgid "Clear All"
+msgstr "Limpar Tudo"
+
+#: ui/key_value_table.py:99
+msgid "Remove this row"
+msgstr "Remover esta linha"
+
+#: ui/main_window.py:37
+msgid "KRest — Native API Client for KDE Plasma"
+msgstr "KRest — Cliente de API Nativo para KDE Plasma"
+
+#: ui/main_window.py:98
+msgid "&File"
+msgstr "&Arquivo"
+
+#: ui/main_window.py:100
+msgid "&New Request"
+msgstr "&Nova Requisição"
+
+#: ui/main_window.py:105
+msgid "New &Collection"
+msgstr "Nova &Coleção"
+
+#: ui/main_window.py:112
+msgid "&Import Collection (Bruno, Postman, OpenAPI, JSON)…"
+msgstr "&Importar Coleção (Bruno, Postman, OpenAPI, JSON)…"
+
+#: ui/main_window.py:117
+msgid "&Export Collections…"
+msgstr "&Exportar Coleções…"
+
+#: ui/main_window.py:124
+msgid "&Save All"
+msgstr "&Salvar Tudo"
+
+#: ui/main_window.py:129
+msgid "&Quit"
+msgstr "Sai&r"
+
+#: ui/main_window.py:135
+msgid "&View"
+msgstr "E&xibir"
+
+#: ui/main_window.py:137
+msgid "Show/Hide &Collections"
+msgstr "Mostrar/Ocultar &Coleções"
+
+#: ui/main_window.py:149
+msgid "&Expand HTTP Response"
+msgstr "&Expandir Resposta HTTP"
+
+#: ui/main_window.py:156
+msgid "E&nvironments"
+msgstr "A&mbientes"
+
+#: ui/main_window.py:157
+msgid "&Manage Environments…"
+msgstr "&Gerenciar Ambientes…"
+
+#: ui/main_window.py:163
+msgid "&Help"
+msgstr "Aj&uda"
+
+#: ui/main_window.py:164
+msgid "&About KRest"
+msgstr "&Sobre o KRest"
+
+#: ui/main_window.py:169
+msgid "Main Toolbar"
+msgstr "Barra Principal"
+
+#: ui/main_window.py:180
+msgid "Environment:"
+msgstr "Ambiente:"
+
+#: ui/main_window.py:188
+msgid "Configure Environments and Variables (Ctrl+E)"
+msgstr "Configurar Ambientes e Variáveis (Ctrl+E)"
+
+#: ui/main_window.py:203
+msgid "Ready"
+msgstr "Pronto"
+
+#: ui/main_window.py:211
+msgid "No Environment"
+msgstr "Sem Ambiente"
+
+#: ui/main_window.py:233
+msgid "Layout: Side by Side"
+msgstr "Layout: Lado a Lado"
+
+#: ui/main_window.py:234
+msgid "Layout: Stacked"
+msgstr "Layout: Empilhado"
+
+#: ui/main_window.py:260
+msgid "Layout changed to side by side"
+msgstr "Layout alterado para lado a lado"
+
+#: ui/main_window.py:262
+msgid "Layout changed to stacked"
+msgstr "Layout alterado para empilhado"
+
+#: ui/main_window.py:286
+#, python-brace-format
+msgid "Active environment: {name}"
+msgstr "Ambiente ativo: {name}"
+
+#: ui/main_window.py:293
+msgid "Environments updated"
+msgstr "Ambientes atualizados com sucesso"
+
+#: ui/main_window.py:310
+#, python-brace-format
+msgid "Request: {name}"
+msgstr "Requisição: {name}"
+
+#: ui/main_window.py:319
+msgid "No active request to send"
+msgstr "Nenhuma requisição ativa para enviar"
+
+#: ui/main_window.py:329
+msgid "Sending HTTP request…"
+msgstr "Enviando requisição HTTP…"
+
+#: ui/main_window.py:348
+msgid "Request cancelled by the user."
+msgstr "Requisição cancelada pelo usuário."
+
+#: ui/main_window.py:349
+msgid "Request cancelled"
+msgstr "Requisição cancelada"
+
+#: ui/main_window.py:354
+#, python-brace-format
+msgid "Response received: {status} ({ms} ms)"
+msgstr "Resposta recebida: {status} ({ms} ms)"
+
+#: ui/main_window.py:359
+msgid "The request failed"
+msgstr "Erro ao executar a requisição"
+
+#: ui/main_window.py:370
+msgid "All changes saved"
+msgstr "Tudo salvo com sucesso!"
+
+#: ui/main_window.py:381
+msgid "Nothing to Export"
+msgstr "Nada para Exportar"
+
+#: ui/main_window.py:381
+msgid "There are no collections to export."
+msgstr "Não há coleções disponíveis para exportar."
+
+#: ui/main_window.py:395
+msgid "Export Collections"
+msgstr "Exportar Coleções"
+
+#: ui/main_window.py:441
+msgid "Export Complete"
+msgstr "Exportação Concluída"
+
+#: ui/main_window.py:442
+#, python-brace-format
+msgid ""
+"Exported as {format} to:\n"
+"{path}"
+msgstr ""
+"Exportado ({format}) com sucesso para:\n"
+"{path}"
+
+#: ui/main_window.py:445
+#, python-brace-format
+msgid ""
+"Could not save the file:\n"
+"{details}"
+msgstr ""
+"Não foi possível salvar o arquivo:\n"
+"{details}"
+
+#: ui/main_window.py:445
+msgid "Export Failed"
+msgstr "Erro ao Exportar"
+
+#: ui/main_window.py:449
+msgid "All supported formats"
+msgstr "Todos os formatos suportados"
+
+#: ui/main_window.py:455
+msgid "Bruno request"
+msgstr "Requisição Bruno"
+
+#: ui/main_window.py:459
+msgid "Import Collection / API"
+msgstr "Importar Coleção / API"
+
+#: ui/main_window.py:469
+msgid "No collections or requests were found in the file."
+msgstr "Nenhuma coleção ou requisição encontrada no arquivo."
+
+#: ui/main_window.py:480
+#, python-brace-format
+msgid "Detected format: {format}"
+msgstr "Formato detectado: {format}"
+
+#: ui/main_window.py:481
+#, python-brace-format
+msgid "Collections imported: {count}"
+msgstr "Coleções importadas: {count}"
+
+#: ui/main_window.py:484
+#, python-brace-format
+msgid "Environments imported: {count}"
+msgstr "Ambientes importados: {count}"
+
+#: ui/main_window.py:485
+msgid "Import Complete"
+msgstr "Importação Concluída"
+
+#: ui/main_window.py:487
+msgid "Import Failed"
+msgstr "Erro ao Importar"
+
+#: ui/main_window.py:487
+#, python-brace-format
+msgid ""
+"The file is invalid or not supported:\n"
+"{details}"
+msgstr ""
+"Arquivo inválido ou incompatível:\n"
+"{details}"
+
+#: ui/main_window.py:491
+msgid "Follows your Plasma theme (Breeze Light / Dark), icons and fonts"
+msgstr "Integração total com o tema do Plasma (Breeze Claro / Escuro), ícones e fontes"
+
+#: ui/main_window.py:492
+msgid "Collections, folders and requests"
+msgstr "Gerenciador de coleções, pastas e requisições"
+
+#: ui/main_window.py:493
+#, python-brace-format
+msgid "Environment variables with {{variable}} syntax"
+msgstr "Suporte a variáveis de ambiente com sintaxe {{nome}}"
+
+#: ui/main_window.py:494
+msgid "Import and export: Bruno, Postman, OpenAPI and KRest JSON"
+msgstr "Importação e exportação: Bruno, Postman, OpenAPI e KRest JSON"
+
+#: ui/main_window.py:495
+msgid "JSON editor with formatting and validation"
+msgstr "Editor com formatação e validação de JSON"
+
+#: ui/main_window.py:496
+msgid "Non-blocking requests with time and size metrics"
+msgstr "Execução assíncrona não bloqueante e métricas de tempo/tamanho"
+
+#: ui/main_window.py:500
+msgid "About KRest"
+msgstr "Sobre o KRest"
+
+#: ui/main_window.py:502
+msgid "Native HTTP/REST API client for KDE Plasma."
+msgstr "Cliente HTTP/REST nativo para o KDE Plasma."
+
+#: ui/main_window.py:504
+msgid "Inspired by Bruno. KRest is an independent project, not affiliated with or endorsed by Bruno."
+msgstr "Inspirado no Bruno. O KRest é um projeto independente, sem vínculo com o Bruno nem endossado por ele."
+
+#: ui/main_window.py:505
+msgid "Copyright © 2026 MarleyS439. Free to use; see the LICENSE file."
+msgstr "Copyright © 2026 MarleyS439. Uso gratuito; veja o arquivo LICENSE."
+
+#: ui/request_panel.py:49
+#, python-brace-format
+msgid "https://api.example.com/v1/resource or {{baseUrl}}/resource"
+msgstr "https://api.example.com/v1/recurso ou {{baseUrl}}/recurso"
+
+#: ui/request_panel.py:54
+msgid "Send"
+msgstr "Enviar"
+
+#: ui/request_panel.py:60
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ui/request_panel.py:74
+msgid "Timeout (s):"
+msgstr "Tempo limite (s):"
+
+#: ui/request_panel.py:80
+msgid "Verify SSL"
+msgstr "Validar SSL"
+
+#: ui/request_panel.py:91
+msgid "Add Parameter"
+msgstr "Adicionar Parâmetro"
+
+#: ui/request_panel.py:91
+msgid "Parameter"
+msgstr "Parâmetro"
+
+#: ui/request_panel.py:93
+msgid "Params"
+msgstr "Parâmetros"
+
+#: ui/request_panel.py:102
+msgid "Insert Preset…"
+msgstr "Inserir Predefinição…"
+
+#: ui/request_panel.py:114
+msgid "Add Header"
+msgstr "Adicionar Cabeçalho"
+
+#: ui/request_panel.py:114 ui/request_panel.py:208 ui/response_panel.py:187
+msgid "Header"
+msgstr "Cabeçalho"
+
+#: ui/request_panel.py:117 ui/response_panel.py:194 ui/response_panel.py:341
+msgid "Headers"
+msgstr "Cabeçalhos"
+
+#: ui/request_panel.py:127
+msgid "None"
+msgstr "Nenhum"
+
+#: ui/request_panel.py:129
+msgid "Form"
+msgstr "Formulário"
+
+#: ui/request_panel.py:130
+msgid "Raw / Text"
+msgstr "Bruto / Texto"
+
+#: ui/request_panel.py:142
+msgid "Format JSON"
+msgstr "Formatar JSON"
+
+#: ui/request_panel.py:163 ui/response_panel.py:181
+msgid "Body"
+msgstr "Corpo"
+
+#: ui/request_panel.py:171
+msgid "Auth type:"
+msgstr "Tipo de autenticação:"
+
+#: ui/request_panel.py:173
+msgid "No Auth"
+msgstr "Sem Autenticação"
+
+#: ui/request_panel.py:188
+#, python-brace-format
+msgid "e.g. eyJhbGciOiJIUzI1Ni… or {{token}}"
+msgstr "ex.: eyJhbGciOiJIUzI1Ni… ou {{token}}"
+
+#: ui/request_panel.py:193
+msgid "Username"
+msgstr "Usuário"
+
+#: ui/request_panel.py:197
+msgid "Password"
+msgstr "Senha"
+
+#: ui/request_panel.py:202
+msgid "e.g. X-API-Key"
+msgstr "ex.: X-API-Key"
+
+#: ui/request_panel.py:205
+msgid "Key value"
+msgstr "Valor da chave"
+
+#: ui/request_panel.py:209
+msgid "Query parameter"
+msgstr "Parâmetro de URL (query)"
+
+#: ui/request_panel.py:216
+msgid "Auth"
+msgstr "Autenticação"
+
+#: ui/request_panel.py:290
+msgid "✓ Valid JSON"
+msgstr "✓ JSON válido"
+
+#: ui/request_panel.py:293
+#, python-brace-format
+msgid "⚠ JSON syntax error: {details}"
+msgstr "⚠ Erro de sintaxe JSON: {details}"
+
+#: ui/request_panel.py:316
+#, python-brace-format
+msgid "Could not format: {details}"
+msgstr "Não foi possível formatar: {details}"
+
+#: ui/request_panel.py:344
+msgid "Token:"
+msgstr "Token:"
+
+#: ui/request_panel.py:346
+msgid "Username:"
+msgstr "Usuário:"
+
+#: ui/request_panel.py:347
+msgid "Password:"
+msgstr "Senha:"
+
+#: ui/request_panel.py:349
+msgid "Key name:"
+msgstr "Nome da chave:"
+
+#: ui/request_panel.py:350
+msgid "Value:"
+msgstr "Valor:"
+
+#: ui/request_panel.py:351
+msgid "Add to:"
+msgstr "Enviar em:"
+
+#: ui/response_panel.py:62
+msgid "Waiting for a request…"
+msgstr "Aguardando requisição…"
+
+#: ui/response_panel.py:77
+msgid "Find in response body (Ctrl+F)"
+msgstr "Localizar no corpo da resposta (Ctrl+F)"
+
+#: ui/response_panel.py:84
+msgid "Wrap lines in the response body"
+msgstr "Quebrar linhas no corpo da resposta"
+
+#: ui/response_panel.py:92 ui/response_panel.py:354
+msgid "Copy"
+msgstr "Copiar"
+
+#: ui/response_panel.py:92
+msgid "Copy response body"
+msgstr "Copiar corpo da resposta"
+
+#: ui/response_panel.py:97
+msgid "Clear response"
+msgstr "Limpar resposta"
+
+#: ui/response_panel.py:103
+msgid "Expand / restore the response panel"
+msgstr "Expandir / restaurar o painel de resposta"
+
+#: ui/response_panel.py:140
+msgid "Find in response body…"
+msgstr "Localizar no corpo da resposta…"
+
+#: ui/response_panel.py:149
+msgid "Previous match"
+msgstr "Ocorrência anterior"
+
+#: ui/response_panel.py:153
+msgid "Next match"
+msgstr "Próxima ocorrência"
+
+#: ui/response_panel.py:157
+msgid "Close search"
+msgstr "Fechar busca"
+
+#: ui/response_panel.py:200
+msgid "Cookie"
+msgstr "Cookie"
+
+#: ui/response_panel.py:207 ui/response_panel.py:342
+msgid "Cookies"
+msgstr "Cookies"
+
+#: ui/response_panel.py:217
+msgid "Raw / Diagnostics"
+msgstr "Diagnóstico / Bruto"
+
+#: ui/response_panel.py:248
+msgid "Sending request…"
+msgstr "Enviando requisição…"
+
+#: ui/response_panel.py:255
+msgid "Error"
+msgstr "Erro"
+
+#: ui/response_panel.py:301
+#, python-brace-format
+msgid "Headers ({count})"
+msgstr "Cabeçalhos ({count})"
+
+#: ui/response_panel.py:309
+#, python-brace-format
+msgid "Cookies ({count})"
+msgstr "Cookies ({count})"
+
+#: ui/response_panel.py:313
+msgid "REQUEST"
+msgstr "REQUISIÇÃO"
+
+#: ui/response_panel.py:315
+msgid "Headers sent:"
+msgstr "Cabeçalhos enviados:"
+
+#: ui/response_panel.py:319
+msgid "RESPONSE"
+msgstr "RESPOSTA"
+
+#: ui/response_panel.py:320
+#, python-brace-format
+msgid "Status: {status}"
+msgstr "Status: {status}"
+
+#: ui/response_panel.py:321
+#, python-brace-format
+msgid "Time: {ms} ms"
+msgstr "Tempo: {ms} ms"
+
+#: ui/response_panel.py:322
+#, python-brace-format
+msgid "Size: {bytes} bytes"
+msgstr "Tamanho: {bytes} bytes"
+
+#: ui/response_panel.py:323
+msgid "Headers received:"
+msgstr "Cabeçalhos recebidos:"
+
+#: ui/response_panel.py:330
+msgid "No response yet"
+msgstr "Nenhuma resposta ainda"
+
+#: ui/response_panel.py:349
+msgid "Copied!"
+msgstr "Copiado!"
+
+#: ui/sidebar.py:82
+msgid "Collections"
+msgstr "Coleções"
+
+#: ui/sidebar.py:91
+msgid "Create New Collection"
+msgstr "Criar Nova Coleção"
+
+#: ui/sidebar.py:97
+msgid "Create New Request"
+msgstr "Criar Nova Requisição"
+
+#: ui/sidebar.py:106
+msgid "Filter requests…"
+msgstr "Filtrar requisições…"
+
+#: ui/sidebar.py:264
+msgid "Import Collection…"
+msgstr "Importar Coleção…"
+
+#: ui/sidebar.py:272
+msgid "New Request in This Collection"
+msgstr "Nova Requisição nesta Coleção"
+
+#: ui/sidebar.py:273
+msgid "Export Collection…"
+msgstr "Exportar Coleção…"
+
+#: ui/sidebar.py:274
+msgid "Rename Collection"
+msgstr "Renomear Coleção"
+
+#: ui/sidebar.py:276
+msgid "Delete Collection"
+msgstr "Excluir Coleção"
+
+#: ui/sidebar.py:278
+msgid "Duplicate Request"
+msgstr "Duplicar Requisição"
+
+#: ui/sidebar.py:279
+msgid "Rename Request"
+msgstr "Renomear Requisição"
+
+#: ui/sidebar.py:281
+msgid "Delete Request"
+msgstr "Excluir Requisição"
+
+#: ui/sidebar.py:286
+msgid "Collection name:"
+msgstr "Nome da coleção:"
+
+#: ui/sidebar.py:303
+msgid "Request name:"
+msgstr "Nome da requisição:"
+
+#: ui/sidebar.py:312
+msgid "New name:"
+msgstr "Novo nome:"
+
+#: ui/sidebar.py:312
+msgid "Rename"
+msgstr "Renomear"
+
+#: ui/sidebar.py:323
+#, python-brace-format
+msgid "{name} (Copy)"
+msgstr "{name} (Cópia)"
+
+#: ui/sidebar.py:332 ui/sidebar.py:346
+msgid "Confirm Deletion"
+msgstr "Confirmar Exclusão"
+
+#: ui/sidebar.py:333
+#, python-brace-format
+msgid "Delete the request \"{name}\"?"
+msgstr "Deseja excluir a requisição \"{name}\"?"
+
+#: ui/sidebar.py:347
+#, python-brace-format
+msgid "Delete the collection \"{name}\" and all of its requests?"
+msgstr "Deseja excluir a coleção \"{name}\" e todas as suas requisições?"

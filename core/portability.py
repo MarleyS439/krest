@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import yaml
 
+from core.i18n import _
 from core.models import CollectionFolder, Environment, KeyValueItem, RequestItem
 
 HTTP_METHODS = {"get", "post", "put", "delete", "patch", "head", "options"}
@@ -181,10 +182,10 @@ def _kv_to_dict(items: List[KeyValueItem]) -> Dict[str, str]:
     return {it.key: it.value for it in items}
 
 
-def parse_bru_request(content: str, fallback_name: str = "Requisição") -> Tuple[RequestItem, int]:
+def parse_bru_request(content: str, fallback_name: str = "") -> Tuple[RequestItem, int]:
     """Parse a Bruno .bru request file into (RequestItem, seq)."""
     blocks = _parse_bru_blocks(content)
-    req = RequestItem(name=fallback_name)
+    req = RequestItem(name=fallback_name or _("Request"))
     seq = 9999
     method_body_hint = "none"
     method_auth_hint = "none"
@@ -356,11 +357,11 @@ def environment_to_bru(env: Environment) -> str:
 # Bruno / OpenCollection YAML parser & serializer
 # ---------------------------------------------------------------------------
 
-def _parse_opencollection_request(data: Dict[str, Any], fallback_name: str = "Requisição") -> Tuple[RequestItem, int]:
+def _parse_opencollection_request(data: Dict[str, Any], fallback_name: str = "") -> Tuple[RequestItem, int]:
     info = data.get("info") if isinstance(data.get("info"), dict) else {}
     http = data.get("http") if isinstance(data.get("http"), dict) else data
 
-    name = info.get("name") or data.get("name") or fallback_name
+    name = info.get("name") or data.get("name") or fallback_name or _("Request")
     seq = int(info.get("seq", data.get("seq", 9999))) if str(info.get("seq", data.get("seq", ""))).isdigit() else 9999
 
     raw_url = str(http.get("url", ""))
@@ -452,9 +453,9 @@ def _parse_opencollection_request(data: Dict[str, Any], fallback_name: str = "Re
     return req, seq
 
 
-def _parse_opencollection_folder(data: Dict[str, Any], fallback_name: str = "Coleção") -> CollectionFolder:
+def _parse_opencollection_folder(data: Dict[str, Any], fallback_name: str = "") -> CollectionFolder:
     info = data.get("info") if isinstance(data.get("info"), dict) else {}
-    folder = CollectionFolder(name=str(info.get("name") or data.get("name") or fallback_name))
+    folder = CollectionFolder(name=str(info.get("name") or data.get("name") or fallback_name or _("Collection")))
     raw_items = data.get("items") or data.get("requests") or []
     for child in raw_items:
         if not isinstance(child, dict):
@@ -464,7 +465,7 @@ def _parse_opencollection_folder(data: Dict[str, Any], fallback_name: str = "Col
         if ctype == "folder" or ("items" in child and "http" not in child and "url" not in child):
             folder.items.append(_parse_opencollection_folder(child))
         else:
-            req, _ = _parse_opencollection_request(child)
+            req, _seq = _parse_opencollection_request(child)
             folder.items.append(req)
     return folder
 
@@ -556,7 +557,7 @@ def export_bruno_yaml(collections: List[CollectionFolder]) -> str:
     else:
         doc = {
             "opencollection": "1.0.0",
-            "info": {"name": "Coleções KRest"},
+            "info": {"name": _("KRest Collections")},
             "items": [
                 {
                     "info": {"name": col.name, "type": "folder", "seq": idx},
@@ -584,7 +585,7 @@ def import_bruno_zip(file_path: str) -> ImportResult:
             and "/node_modules/" not in n
         ]
         if not raw_names:
-            raise ValueError("O arquivo ZIP está vazio.")
+            raise ValueError(_("The ZIP file is empty."))
 
         # Detect single common root directory (e.g., "my-api/bruno.json")
         top_parts = {n.split("/", 1)[0] for n in raw_names if "/" in n}
@@ -698,7 +699,7 @@ def import_bruno_zip(file_path: str) -> ImportResult:
         for dir_key, seq_reqs in requests_by_folder.items():
             target_folder = dir_folders[dir_key]
             seq_reqs.sort(key=lambda pair: (pair[0], pair[1].name.lower()))
-            target_folder.items.extend(req for _, req in seq_reqs)
+            target_folder.items.extend(req for _seq, req in seq_reqs)
 
         result.collections.append(root_folder)
     return result
@@ -815,7 +816,7 @@ def _parse_postman_url(url_obj: Any) -> Tuple[str, List[KeyValueItem]]:
 
 def _parse_postman_item(item_data: Dict[str, Any]) -> Any:
     if "item" in item_data and isinstance(item_data["item"], list):
-        folder = CollectionFolder(name=str(item_data.get("name", "Pasta")))
+        folder = CollectionFolder(name=str(item_data.get("name") or _("Folder")))
         for child in item_data["item"]:
             if isinstance(child, dict):
                 folder.items.append(_parse_postman_item(child))
@@ -823,7 +824,7 @@ def _parse_postman_item(item_data: Dict[str, Any]) -> Any:
 
     req_data = item_data.get("request")
     if isinstance(req_data, str):
-        return RequestItem(name=str(item_data.get("name", "Requisição")), method="GET", url=req_data)
+        return RequestItem(name=str(item_data.get("name") or _("Request")), method="GET", url=req_data)
     if not isinstance(req_data, dict):
         req_data = {}
 
@@ -893,7 +894,7 @@ def _parse_postman_item(item_data: Dict[str, Any]) -> Any:
             }
 
     return RequestItem(
-        name=str(item_data.get("name", "Requisição")),
+        name=str(item_data.get("name") or _("Request")),
         method=str(req_data.get("method", "GET")).upper(),
         url=base_url,
         params=params,
@@ -907,7 +908,7 @@ def _parse_postman_item(item_data: Dict[str, Any]) -> Any:
 
 def import_postman_json(data: Dict[str, Any]) -> ImportResult:
     info = data.get("info") if isinstance(data.get("info"), dict) else {}
-    col_name = str(info.get("name") or data.get("name") or "Coleção Postman")
+    col_name = str(info.get("name") or data.get("name") or _("Postman Collection"))
     folder = CollectionFolder(name=col_name)
     for child in data.get("item") or []:
         if isinstance(child, dict):
@@ -916,7 +917,7 @@ def import_postman_json(data: Dict[str, Any]) -> ImportResult:
     result = ImportResult(collections=[folder], format_label="Postman Collection")
     raw_vars = data.get("variable") or []
     if isinstance(raw_vars, list) and raw_vars:
-        env = Environment(name=f"{col_name} (Variáveis)")
+        env = Environment(name=_("{name} (Variables)").format(name=col_name))
         for v in raw_vars:
             if isinstance(v, dict) and v.get("key"):
                 env.variables.append(KeyValueItem(
@@ -1023,7 +1024,7 @@ def export_postman_json(collections: List[CollectionFolder]) -> str:
         col_name = collections[0].name
         items = _folder_to_postman_items(collections[0])
     else:
-        col_name = "Coleções KRest"
+        col_name = _("KRest Collections")
         items = [
             {"name": col.name, "item": _folder_to_postman_items(col)}
             for col in collections
@@ -1281,7 +1282,7 @@ def import_openapi(spec: Dict[str, Any]) -> ImportResult:
 
 
 def export_openapi(collections: List[CollectionFolder], as_yaml: bool = True) -> str:
-    title = collections[0].name if len(collections) == 1 else "Coleções KRest"
+    title = collections[0].name if len(collections) == 1 else _("KRest Collections")
     paths: Dict[str, Dict[str, Any]] = {}
     security_schemes: Dict[str, Any] = {}
     servers_set: List[str] = []
@@ -1415,7 +1416,7 @@ def import_from_file(file_path: str) -> ImportResult:
         text = f.read()
 
     if ext == ".bru":
-        req, _ = parse_bru_request(text, fallback_name=os.path.splitext(os.path.basename(file_path))[0])
+        req, _seq = parse_bru_request(text, fallback_name=os.path.splitext(os.path.basename(file_path))[0])
         folder = CollectionFolder(name=req.name, items=[req])
         return ImportResult(collections=[folder], format_label="Bruno (.bru)")
 
@@ -1443,7 +1444,7 @@ def _import_parsed_mapping(data: Any, file_path: str, is_yaml: bool) -> ImportRe
         )
 
     if not isinstance(data, dict):
-        raise ValueError("Estrutura de arquivo inválida ou não suportada.")
+        raise ValueError(_("Invalid or unsupported file structure."))
 
     # 1. OpenAPI / Swagger
     if "openapi" in data or "swagger" in data:
@@ -1458,7 +1459,7 @@ def _import_parsed_mapping(data: Any, file_path: str, is_yaml: bool) -> ImportRe
     # 3. Bruno / OpenCollection YAML
     if "opencollection" in data or ("http" in data and isinstance(data["http"], dict)):
         if "http" in data and "items" not in data:
-            req, _ = _parse_opencollection_request(data, fallback_name=fallback_name)
+            req, _seq = _parse_opencollection_request(data, fallback_name=fallback_name)
             return ImportResult(collections=[CollectionFolder(name=req.name, items=[req])], format_label="Bruno YAML")
         folder = _parse_opencollection_folder(data, fallback_name=fallback_name)
         return ImportResult(collections=[folder], format_label="Bruno / OpenCollection YAML")

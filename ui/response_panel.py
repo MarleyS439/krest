@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QFont, QTextDocument, QTextCursor, QKeySequence, QShortcut
 
+from core.i18n import _
 from core.models import ResponseData
 from core.highlighter import JsonSyntaxHighlighter
 from ui.theme import (
@@ -58,7 +59,7 @@ class ResponsePanel(QWidget):
         self.metrics_bar = QHBoxLayout()
         self.metrics_bar.setSpacing(6)
 
-        self.status_label = QLabel("Aguardando requisição...")
+        self.status_label = QLabel(_("Waiting for a request…"))
         self.status_label.setStyleSheet(
             get_badge_stylesheet("#7f8c8d", font_size="12px", padding="3px 9px")
         )
@@ -73,14 +74,14 @@ class ResponsePanel(QWidget):
         self.metrics_bar.addStretch()
 
         self.find_btn = create_tool_button(
-            "edit-find", "Localizar no corpo da resposta (Ctrl+F)", checkable=True
+            "edit-find", _("Find in response body (Ctrl+F)"), checkable=True
         )
         self.find_btn.toggled.connect(self._toggle_search_bar)
         self.metrics_bar.addWidget(self.find_btn)
 
         self.wrap_btn = create_tool_button(
             "text-wrap",
-            "Quebrar linhas no corpo da resposta",
+            _("Wrap lines in the response body"),
             fallback_icon="format-justify-left",
             checkable=True,
         )
@@ -88,18 +89,18 @@ class ResponsePanel(QWidget):
         self.metrics_bar.addWidget(self.wrap_btn)
 
         self.copy_btn = create_tool_button(
-            "edit-copy", "Copiar corpo da resposta", text="Copiar"
+            "edit-copy", _("Copy response body"), text=_("Copy")
         )
         self.copy_btn.clicked.connect(self._copy_body)
         self.metrics_bar.addWidget(self.copy_btn)
 
-        self.clear_btn = create_tool_button("edit-clear", "Limpar resposta")
+        self.clear_btn = create_tool_button("edit-clear", _("Clear response"))
         self.clear_btn.clicked.connect(self.clear_response)
         self.metrics_bar.addWidget(self.clear_btn)
 
         self.expand_btn = create_tool_button(
             "view-fullscreen",
-            "Expandir / Restaurar painel de resposta",
+            _("Expand / restore the response panel"),
             checkable=True,
         )
         self.expand_btn.toggled.connect(self._on_expand_toggled)
@@ -136,7 +137,7 @@ class ResponsePanel(QWidget):
         search_layout.setSpacing(4)
 
         self.search_edit = QLineEdit()
-        self.search_edit.setPlaceholderText("Localizar no corpo da resposta...")
+        self.search_edit.setPlaceholderText(_("Find in response body…"))
         self.search_edit.setClearButtonEnabled(True)
         self.search_edit.addAction(
             breeze_icon("edit-find"), QLineEdit.ActionPosition.LeadingPosition
@@ -145,15 +146,15 @@ class ResponsePanel(QWidget):
         self.search_edit.returnPressed.connect(self._find_next)
         search_layout.addWidget(self.search_edit, stretch=1)
 
-        self.find_prev_btn = create_tool_button("go-up", "Ocorrência anterior")
+        self.find_prev_btn = create_tool_button("go-up", _("Previous match"))
         self.find_prev_btn.clicked.connect(self._find_prev)
         search_layout.addWidget(self.find_prev_btn)
 
-        self.find_next_btn = create_tool_button("go-down", "Próxima ocorrência")
+        self.find_next_btn = create_tool_button("go-down", _("Next match"))
         self.find_next_btn.clicked.connect(self._find_next)
         search_layout.addWidget(self.find_next_btn)
 
-        self.close_search_btn = create_tool_button("window-close", "Fechar busca")
+        self.close_search_btn = create_tool_button("window-close", _("Close search"))
         self.close_search_btn.clicked.connect(lambda: self.find_btn.setChecked(False))
         search_layout.addWidget(self.close_search_btn)
 
@@ -177,33 +178,33 @@ class ResponsePanel(QWidget):
         self.tabs.addTab(
             self.body_view,
             breeze_icon("format-text-code", "document-edit"),
-            "Corpo",
+            _("Body"),
         )
 
         # Headers Tab
         self.headers_table = QTableWidget()
         self.headers_table.setColumnCount(2)
-        self.headers_table.setHorizontalHeaderLabels(["Cabeçalho", "Valor"])
+        self.headers_table.setHorizontalHeaderLabels([_("Header"), _("Value")])
         self.headers_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
         self.headers_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         self.headers_table.setAlternatingRowColors(True)
         self.tabs.addTab(
             self.headers_table,
             breeze_icon("view-list-details", "view-list-text"),
-            "Cabeçalhos",
+            _("Headers"),
         )
 
         # Cookies Tab
         self.cookies_table = QTableWidget()
         self.cookies_table.setColumnCount(2)
-        self.cookies_table.setHorizontalHeaderLabels(["Cookie", "Valor"])
+        self.cookies_table.setHorizontalHeaderLabels([_("Cookie"), _("Value")])
         self.cookies_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
         self.cookies_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         self.cookies_table.setAlternatingRowColors(True)
         self.tabs.addTab(
             self.cookies_table,
             breeze_icon("preferences-system-network", "globe"),
-            "Cookies",
+            _("Cookies"),
         )
 
         # Raw Tab
@@ -213,7 +214,7 @@ class ResponsePanel(QWidget):
         self.tabs.addTab(
             self.raw_view,
             breeze_icon("document-properties"),
-            "Diagnóstico / Bruto",
+            _("Raw / Diagnostics"),
         )
 
         main_layout.addWidget(self.tabs, stretch=1)
@@ -244,14 +245,14 @@ class ResponsePanel(QWidget):
 
     def set_loading(self):
         self.clear_response()
-        self.status_label.setText("Enviando requisição...")
+        self.status_label.setText(_("Sending request…"))
         self.status_label.setStyleSheet(
             get_badge_stylesheet("#2980b9", font_size="12px", padding="3px 9px")
         )
 
     def show_error(self, message: str):
         self.clear_response()
-        self.status_label.setText("Erro")
+        self.status_label.setText(_("Error"))
         self.status_label.setStyleSheet(
             get_badge_stylesheet("#c0392b", font_size="12px", padding="3px 9px")
         )
@@ -297,7 +298,7 @@ class ResponsePanel(QWidget):
             self.headers_table.insertRow(row_idx)
             self.headers_table.setItem(row_idx, 0, QTableWidgetItem(k))
             self.headers_table.setItem(row_idx, 1, QTableWidgetItem(v))
-        self.tabs.setTabText(1, f"Cabeçalhos ({len(resp.headers)})")
+        self.tabs.setTabText(1, _("Headers ({count})").format(count=len(resp.headers)))
 
         # Cookies table
         self.cookies_table.setRowCount(0)
@@ -305,28 +306,28 @@ class ResponsePanel(QWidget):
             self.cookies_table.insertRow(row_idx)
             self.cookies_table.setItem(row_idx, 0, QTableWidgetItem(k))
             self.cookies_table.setItem(row_idx, 1, QTableWidgetItem(v))
-        self.tabs.setTabText(2, f"Cookies ({len(resp.cookies)})")
+        self.tabs.setTabText(2, _("Cookies ({count})").format(count=len(resp.cookies)))
 
         # Raw Diagnostic tab
         raw_lines = [
-            "=== REQUISIÇÃO ===",
+            "=== {} ===".format(_("REQUEST")),
             f"{resp.request_method} {resp.request_url}",
-            "Cabeçalhos Enviados:",
+            _("Headers sent:"),
         ]
         for hk, hv in resp.request_headers.items():
             raw_lines.append(f"  {hk}: {hv}")
-        raw_lines.append("\n=== RESPOSTA ===")
-        raw_lines.append(f"Status: {resp.status_code} {resp.reason}")
-        raw_lines.append(f"Tempo: {resp.elapsed_ms} ms")
-        raw_lines.append(f"Tamanho: {resp.size_bytes} bytes")
-        raw_lines.append("Cabeçalhos Recebidos:")
+        raw_lines.append("\n=== {} ===".format(_("RESPONSE")))
+        raw_lines.append(_("Status: {status}").format(status=f"{resp.status_code} {resp.reason}"))
+        raw_lines.append(_("Time: {ms} ms").format(ms=resp.elapsed_ms))
+        raw_lines.append(_("Size: {bytes} bytes").format(bytes=resp.size_bytes))
+        raw_lines.append(_("Headers received:"))
         for rk, rv in resp.headers.items():
             raw_lines.append(f"  {rk}: {rv}")
 
         self.raw_view.setPlainText("\n".join(raw_lines))
 
     def clear_response(self):
-        self.status_label.setText("Nenhuma requisição ativa")
+        self.status_label.setText(_("No response yet"))
         self.status_label.setStyleSheet(
             get_badge_stylesheet("#7f8c8d", font_size="12px", padding="3px 9px")
         )
@@ -337,20 +338,20 @@ class ResponsePanel(QWidget):
         self.headers_table.setRowCount(0)
         self.cookies_table.setRowCount(0)
         self.raw_view.clear()
-        self.tabs.setTabText(1, "Cabeçalhos")
-        self.tabs.setTabText(2, "Cookies")
+        self.tabs.setTabText(1, _("Headers"))
+        self.tabs.setTabText(2, _("Cookies"))
 
     def _copy_body(self):
         text = self.body_view.toPlainText()
         if text:
             clipboard = QApplication.clipboard()
             clipboard.setText(text)
-            self.copy_btn.setText("Copiado!")
+            self.copy_btn.setText(_("Copied!"))
             self.copy_btn.setIcon(breeze_icon("dialog-ok-apply"))
             QTimer.singleShot(1500, self._reset_copy_btn)
 
     def _reset_copy_btn(self):
-        self.copy_btn.setText("Copiar")
+        self.copy_btn.setText(_("Copy"))
         self.copy_btn.setIcon(breeze_icon("edit-copy"))
 
     def _toggle_wrap(self, checked: bool):

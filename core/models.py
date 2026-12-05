@@ -5,6 +5,8 @@ import uuid
 from dataclasses import dataclass, field, asdict
 from typing import List, Dict, Any, Optional
 
+from core.i18n import _
+
 @dataclass
 class KeyValueItem:
     key: str = ""
@@ -25,7 +27,7 @@ class KeyValueItem:
 @dataclass
 class RequestItem:
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
-    name: str = "Nova Requisição"
+    name: str = field(default_factory=lambda: _("New Request"))
     method: str = "GET"
     url: str = ""
     params: List[KeyValueItem] = field(default_factory=list)
@@ -54,7 +56,7 @@ class RequestItem:
     def from_dict(cls, data: Dict[str, Any]) -> "RequestItem":
         return cls(
             id=data.get("id", str(uuid.uuid4())),
-            name=data.get("name", "Nova Requisição"),
+            name=data.get("name") or _("New Request"),
             method=data.get("method", "GET"),
             url=data.get("url", ""),
             params=[KeyValueItem.from_dict(p) for p in data.get("params", [])],
@@ -68,7 +70,7 @@ class RequestItem:
 @dataclass
 class CollectionFolder:
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
-    name: str = "Nova Coleção"
+    name: str = field(default_factory=lambda: _("New Collection"))
     items: List[Any] = field(default_factory=list)  # RequestItem or CollectionFolder
 
     def to_dict(self) -> Dict[str, Any]:
@@ -83,7 +85,7 @@ class CollectionFolder:
     def from_dict(cls, data: Dict[str, Any]) -> "CollectionFolder":
         folder = cls(
             id=data.get("id", str(uuid.uuid4())),
-            name=data.get("name", "Nova Coleção"),
+            name=data.get("name") or _("New Collection"),
             items=[]
         )
         for item_data in data.get("items", []):
@@ -97,7 +99,7 @@ class CollectionFolder:
 @dataclass
 class Environment:
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
-    name: str = "Ambiente"
+    name: str = field(default_factory=lambda: _("Environment"))
     variables: List[KeyValueItem] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -111,7 +113,7 @@ class Environment:
     def from_dict(cls, data: Dict[str, Any]) -> "Environment":
         return cls(
             id=data.get("id", str(uuid.uuid4())),
-            name=data.get("name", "Ambiente"),
+            name=data.get("name") or _("Environment"),
             variables=[KeyValueItem.from_dict(v) for v in data.get("variables", [])]
         )
 

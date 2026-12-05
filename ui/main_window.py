@@ -1,6 +1,7 @@
 """
 Main Window for KRest.
 """
+import html
 import os
 import json
 from PyQt6.QtWidgets import (
@@ -11,6 +12,8 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QTimer, QSize
 from PyQt6.QtGui import QIcon, QAction
 
+from core import __version__
+from core.i18n import _
 from core.models import CollectionFolder, RequestItem, Environment, ResponseData
 from core.storage import StorageManager
 from core.env_engine import EnvironmentEngine
@@ -31,7 +34,7 @@ from ui.theme import breeze_icon, create_tool_button
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("KRest — Cliente de API Nativo KDE Plasma")
+        self.setWindowTitle(_("KRest — Native API Client for KDE Plasma"))
         self.resize(1320, 840)
 
         # State
@@ -91,47 +94,47 @@ class MainWindow(QMainWindow):
         # 2. Menu Bar & Actions
         menubar = self.menuBar()
 
-        # Arquivo
-        file_menu = menubar.addMenu("&Arquivo")
+        # File
+        file_menu = menubar.addMenu(_("&File"))
         
-        new_req_act = QAction(QIcon.fromTheme("document-new"), "&Nova Requisição", self)
+        new_req_act = QAction(QIcon.fromTheme("document-new"), _("&New Request"), self)
         new_req_act.setShortcut("Ctrl+N")
         new_req_act.triggered.connect(self.sidebar._create_request)
         file_menu.addAction(new_req_act)
 
-        new_coll_act = QAction(QIcon.fromTheme("folder-new"), "Nova &Coleção", self)
+        new_coll_act = QAction(QIcon.fromTheme("folder-new"), _("New &Collection"), self)
         new_coll_act.setShortcut("Ctrl+Shift+N")
         new_coll_act.triggered.connect(self.sidebar._create_folder)
         file_menu.addAction(new_coll_act)
 
         file_menu.addSeparator()
 
-        import_act = QAction(QIcon.fromTheme("document-import"), "&Importar Coleção (Bruno, Postman, OpenAPI, JSON)...", self)
+        import_act = QAction(QIcon.fromTheme("document-import"), _("&Import Collection (Bruno, Postman, OpenAPI, JSON)…"), self)
         import_act.setShortcut("Ctrl+I")
         import_act.triggered.connect(self._import_collection)
         file_menu.addAction(import_act)
 
-        export_act = QAction(QIcon.fromTheme("document-export"), "&Exportar Coleções...", self)
+        export_act = QAction(QIcon.fromTheme("document-export"), _("&Export Collections…"), self)
         export_act.setShortcut("Ctrl+Shift+E")
         export_act.triggered.connect(self._export_collections)
         file_menu.addAction(export_act)
 
         file_menu.addSeparator()
 
-        save_act = QAction(QIcon.fromTheme("document-save"), "&Salvar Tudo", self)
+        save_act = QAction(QIcon.fromTheme("document-save"), _("&Save All"), self)
         save_act.setShortcut("Ctrl+S")
         save_act.triggered.connect(self._save_all)
         file_menu.addAction(save_act)
 
-        quit_act = QAction(QIcon.fromTheme("application-exit"), "&Sair", self)
+        quit_act = QAction(QIcon.fromTheme("application-exit"), _("&Quit"), self)
         quit_act.setShortcut("Ctrl+Q")
         quit_act.triggered.connect(self.close)
         file_menu.addAction(quit_act)
 
-        # Exibir Menu
-        view_menu = menubar.addMenu("&Exibir")
+        # View menu
+        view_menu = menubar.addMenu(_("&View"))
 
-        self.toggle_sidebar_act = QAction(breeze_icon("view-left-close"), "Mostrar/Ocultar &Coleções", self)
+        self.toggle_sidebar_act = QAction(breeze_icon("view-left-close"), _("Show/Hide &Collections"), self)
         self.toggle_sidebar_act.setCheckable(True)
         self.toggle_sidebar_act.setChecked(True)
         self.toggle_sidebar_act.setShortcut("Ctrl+B")
@@ -143,27 +146,27 @@ class MainWindow(QMainWindow):
         self.toggle_layout_act.triggered.connect(self._toggle_layout_mode)
         view_menu.addAction(self.toggle_layout_act)
 
-        self.expand_resp_act = QAction(breeze_icon("view-fullscreen"), "&Expandir Resposta HTTP", self)
+        self.expand_resp_act = QAction(breeze_icon("view-fullscreen"), _("&Expand HTTP Response"), self)
         self.expand_resp_act.setCheckable(True)
         self.expand_resp_act.setShortcut("Ctrl+Shift+R")
         self.expand_resp_act.triggered.connect(self._on_response_expand_toggled)
         view_menu.addAction(self.expand_resp_act)
 
-        # Ambientes Menu
-        env_menu = menubar.addMenu("&Ambientes")
-        manage_env_act = QAction(breeze_icon("configure", "preferences-other"), "&Gerenciar Ambientes...", self)
+        # Environments menu
+        env_menu = menubar.addMenu(_("E&nvironments"))
+        manage_env_act = QAction(breeze_icon("configure", "preferences-other"), _("&Manage Environments…"), self)
         manage_env_act.setShortcut("Ctrl+E")
         manage_env_act.triggered.connect(self._open_env_dialog)
         env_menu.addAction(manage_env_act)
 
-        # Ajuda Menu
-        help_menu = menubar.addMenu("Aj&uda")
-        about_act = QAction(breeze_icon("help-about"), "&Sobre o KRest", self)
+        # Help menu
+        help_menu = menubar.addMenu(_("&Help"))
+        about_act = QAction(breeze_icon("help-about"), _("&About KRest"), self)
         about_act.triggered.connect(self._show_about)
         help_menu.addAction(about_act)
 
         # 3. Main Toolbar
-        toolbar = QToolBar("Barra Principal", self)
+        toolbar = QToolBar(_("Main Toolbar"), self)
         toolbar.setMovable(False)
         toolbar.setIconSize(QSize(18, 18))
         toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
@@ -174,7 +177,7 @@ class MainWindow(QMainWindow):
         toolbar.addSeparator()
 
         # Environment Selector in Toolbar
-        toolbar.addWidget(QLabel(" Ambiente: "))
+        toolbar.addWidget(QLabel(" " + _("Environment:") + " "))
         self.env_combo = QComboBox()
         self.env_combo.setMinimumWidth(180)
         self.env_combo.currentIndexChanged.connect(self._on_env_combo_changed)
@@ -182,7 +185,7 @@ class MainWindow(QMainWindow):
 
         env_manage_btn = create_tool_button(
             "configure",
-            "Configurar Ambientes e Variáveis (Ctrl+E)",
+            _("Configure Environments and Variables (Ctrl+E)"),
             fallback_icon="settings-configure",
             size=28,
             icon_size=18,
@@ -197,7 +200,7 @@ class MainWindow(QMainWindow):
         toolbar.addAction(save_act)
 
         # 4. Status Bar
-        self.statusBar().showMessage("Pronto")
+        self.statusBar().showMessage(_("Ready"))
 
         self._refresh_env_combo()
 
@@ -205,7 +208,7 @@ class MainWindow(QMainWindow):
         self.env_combo.blockSignals(True)
         self.env_combo.clear()
         self.env_combo.addItem(
-            breeze_icon("network-disconnect"), "Sem Ambiente (No Environment)", ""
+            breeze_icon("network-disconnect"), _("No Environment"), ""
         )
 
         env_icon = breeze_icon("globe", "applications-internet")
@@ -227,8 +230,8 @@ class MainWindow(QMainWindow):
 
     def _layout_label(self) -> str:
         if self.layout_mode == "vertical":
-            return "Layout: Lado a Lado"
-        return "Layout: Empilhado"
+            return _("Layout: Side by Side")
+        return _("Layout: Stacked")
 
     def _apply_default_work_sizes(self):
         if self.work_splitter.orientation() == Qt.Orientation.Horizontal:
@@ -254,7 +257,9 @@ class MainWindow(QMainWindow):
         self.toggle_layout_act.setIcon(self._layout_icon())
         self.toggle_layout_act.setText(self._layout_label())
         self.statusBar().showMessage(
-            f"Layout alterado para {'Lado a Lado' if self.layout_mode == 'horizontal' else 'Empilhado'}",
+            _("Layout changed to side by side")
+            if self.layout_mode == "horizontal"
+            else _("Layout changed to stacked"),
             2500,
         )
 
@@ -278,14 +283,14 @@ class MainWindow(QMainWindow):
     def _on_env_combo_changed(self, idx: int):
         self.active_env_id = self.env_combo.currentData() or ""
         self.env_engine = EnvironmentEngine(self.environments, self.active_env_id)
-        self.statusBar().showMessage(f"Ambiente ativo: {self.env_combo.currentText()}", 3000)
+        self.statusBar().showMessage(_("Active environment: {name}").format(name=self.env_combo.currentText()), 3000)
 
     def _open_env_dialog(self):
         dialog = EnvironmentDialog(self.environments, self.active_env_id, self)
         if dialog.exec():
             StorageManager.save_environments(self.environments)
             self._refresh_env_combo()
-            self.statusBar().showMessage("Ambientes atualizados com sucesso", 3000)
+            self.statusBar().showMessage(_("Environments updated"), 3000)
 
     def _load_initial_request(self):
         if self.collections and self.collections[0].items:
@@ -302,7 +307,7 @@ class MainWindow(QMainWindow):
         self.active_request = req
         self.request_panel.load_request(req)
         self.sidebar.select_request(req)
-        self.statusBar().showMessage(f"Requisição: {req.name}", 2000)
+        self.statusBar().showMessage(_("Request: {name}").format(name=req.name), 2000)
 
     def _on_request_edited(self):
         if self.active_request:
@@ -311,7 +316,7 @@ class MainWindow(QMainWindow):
 
     def _send_request(self):
         if not self.active_request:
-            self.statusBar().showMessage("Nenhuma requisição ativa para enviar", 3000)
+            self.statusBar().showMessage(_("No active request to send"), 3000)
             return
 
         # Ensure request data is up to date
@@ -321,7 +326,7 @@ class MainWindow(QMainWindow):
         # Update UI to loading
         self.request_panel.set_loading(True)
         self.response_panel.set_loading()
-        self.statusBar().showMessage("Enviando requisição HTTP...")
+        self.statusBar().showMessage(_("Sending HTTP request…"))
 
         timeout = self.request_panel.timeout_spin.value()
         verify_ssl = self.request_panel.ssl_check.isChecked()
@@ -340,18 +345,18 @@ class MainWindow(QMainWindow):
         if self.active_worker and self.active_worker.isRunning():
             self.active_worker.abort()
             self.request_panel.set_loading(False)
-            self.response_panel.show_error("Requisição cancelada pelo usuário.")
-            self.statusBar().showMessage("Requisição cancelada", 3000)
+            self.response_panel.show_error(_("Request cancelled by the user."))
+            self.statusBar().showMessage(_("Request cancelled"), 3000)
 
     def _on_http_finished(self, resp: ResponseData):
         self.request_panel.set_loading(False)
         self.response_panel.display_response(resp)
-        self.statusBar().showMessage(f"Resposta recebida: {resp.status_code} ({resp.elapsed_ms:.0f} ms)", 4000)
+        self.statusBar().showMessage(_("Response received: {status} ({ms} ms)").format(status=resp.status_code, ms=f"{resp.elapsed_ms:.0f}"), 4000)
 
     def _on_http_error(self, err_msg: str):
         self.request_panel.set_loading(False)
         self.response_panel.show_error(err_msg)
-        self.statusBar().showMessage("Erro ao executar requisição", 4000)
+        self.statusBar().showMessage(_("The request failed"), 4000)
 
     def _save_all(self):
         if self.active_request:
@@ -362,62 +367,63 @@ class MainWindow(QMainWindow):
             "active_env_id": self.active_env_id,
             "layout_mode": self.layout_mode,
         })
-        self.statusBar().showMessage("Tudo salvo com sucesso!", 2500)
+        self.statusBar().showMessage(_("All changes saved"), 2500)
 
     def _export_collections(self):
-        self._export_target_collections(self.collections, "colecoes_krest")
+        self._export_target_collections(self.collections, "krest-collections")
 
     def _export_single_collection(self, folder: CollectionFolder):
-        safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in folder.name).strip("_") or "colecao"
+        safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in folder.name).strip("_") or "collection"
         self._export_target_collections([folder], safe_name)
 
     def _export_target_collections(self, collections, default_stem: str):
         if not collections:
-            QMessageBox.warning(self, "Nada para Exportar", "Não há coleções disponíveis para exportar.")
+            QMessageBox.warning(self, _("Nothing to Export"), _("There are no collections to export."))
             return
 
         self._save_all()
-        filters = ";;".join([
-            "Bruno ZIP (*.zip)",
-            "Bruno / OpenCollection YAML (*.yaml)",
-            "Postman Collection v2.1 (*.json)",
-            "OpenAPI 3.0 Spec YAML (*.yaml)",
-            "OpenAPI 3.0 Spec JSON (*.json)",
-            "KRest JSON (*.json)",
-        ])
+        formats = [
+            ("bruno_zip", "Bruno ZIP (*.zip)"),
+            ("bruno_yaml", "Bruno / OpenCollection YAML (*.yaml)"),
+            ("postman", "Postman Collection v2.1 (*.json)"),
+            ("openapi_yaml", "OpenAPI 3.0 YAML (*.yaml)"),
+            ("openapi_json", "OpenAPI 3.0 JSON (*.json)"),
+            ("krest", "KRest JSON (*.json)"),
+        ]
         file_path, selected_filter = QFileDialog.getSaveFileName(
             self,
-            "Exportar Coleções",
+            _("Export Collections"),
             os.path.expanduser(f"~/{default_stem}"),
-            filters,
+            ";;".join(label for _key, label in formats),
         )
         if not file_path:
             return
+        fmt = next((key for key, label in formats if label == selected_filter), "krest")
 
         try:
-            if selected_filter.startswith("Bruno ZIP"):
+            if fmt == "bruno_zip":
                 if not file_path.lower().endswith(".zip"):
                     file_path += ".zip"
                 export_bruno_zip(collections, file_path, environments=self.environments)
-            elif selected_filter.startswith("Bruno / OpenCollection YAML"):
+            elif fmt == "bruno_yaml":
                 if not file_path.lower().endswith((".yaml", ".yml")):
                     file_path += ".yaml"
                 content = export_bruno_yaml(collections)
                 with open(file_path, "w", encoding="utf-8") as f:
                     f.write(content)
-            elif selected_filter.startswith("Postman Collection"):
+            elif fmt == "postman":
                 if not file_path.lower().endswith(".json"):
                     file_path += ".json"
                 content = export_postman_json(collections)
                 with open(file_path, "w", encoding="utf-8") as f:
                     f.write(content)
-            elif selected_filter.startswith("OpenAPI 3.0 Spec YAML"):
+            elif fmt == "openapi_yaml":
                 if not file_path.lower().endswith((".yaml", ".yml")):
                     file_path += ".yaml"
                 content = export_openapi(collections, as_yaml=True)
                 with open(file_path, "w", encoding="utf-8") as f:
                     f.write(content)
-            elif selected_filter.startswith("OpenAPI 3.0 Spec JSON"):
+            elif fmt == "openapi_json":
                 if not file_path.lower().endswith(".json"):
                     file_path += ".json"
                 content = export_openapi(collections, as_yaml=False)
@@ -432,25 +438,25 @@ class MainWindow(QMainWindow):
 
             QMessageBox.information(
                 self,
-                "Exportação Concluída",
-                f"Exportado ({selected_filter.split(' (')[0]}) com sucesso para:\n{file_path}",
+                _("Export Complete"),
+                _("Exported as {format} to:\n{path}").format(format=selected_filter.split(" (")[0], path=file_path),
             )
         except Exception as e:
-            QMessageBox.critical(self, "Erro ao Exportar", f"Não foi possível salvar o arquivo:\n{str(e)}")
+            QMessageBox.critical(self, _("Export Failed"), _("Could not save the file:\n{details}").format(details=str(e)))
 
     def _import_collection(self):
         filters = ";;".join([
-            "Todos os formatos suportados (*.json *.yaml *.yml *.zip *.bru)",
+            _("All supported formats") + " (*.json *.yaml *.yml *.zip *.bru)",
             "Bruno ZIP (*.zip)",
             "Bruno / OpenCollection YAML (*.yaml *.yml)",
             "Postman Collection (*.json)",
             "OpenAPI Spec (*.json *.yaml *.yml)",
             "KRest JSON (*.json)",
-            "Requisição Bruno (*.bru)",
+            _("Bruno request") + " (*.bru)",
         ])
-        file_path, _ = QFileDialog.getOpenFileName(
+        file_path, _selected = QFileDialog.getOpenFileName(
             self,
-            "Importar Coleção / API",
+            _("Import Collection / API"),
             os.path.expanduser("~"),
             filters,
         )
@@ -460,7 +466,7 @@ class MainWindow(QMainWindow):
         try:
             result = import_from_file(file_path)
             if not result.collections:
-                raise ValueError("Nenhuma coleção ou requisição encontrada no arquivo.")
+                raise ValueError(_("No collections or requests were found in the file."))
 
             self.collections.extend(result.collections)
             if result.environments:
@@ -470,30 +476,34 @@ class MainWindow(QMainWindow):
             self.sidebar.refresh_tree()
             self._save_all()
 
-            env_msg = f"\nAmbientes importados: {len(result.environments)}" if result.environments else ""
-            QMessageBox.information(
-                self,
-                "Importação Concluída",
-                f"Formato detectado: {result.format_label}\n"
-                f"Coleções importadas: {len(result.collections)}{env_msg}",
-            )
+            lines = [
+                _("Detected format: {format}").format(format=result.format_label),
+                _("Collections imported: {count}").format(count=len(result.collections)),
+            ]
+            if result.environments:
+                lines.append(_("Environments imported: {count}").format(count=len(result.environments)))
+            QMessageBox.information(self, _("Import Complete"), "\n".join(lines))
         except Exception as e:
-            QMessageBox.critical(self, "Erro ao Importar", f"Arquivo inválido ou incompatível:\n{str(e)}")
+            QMessageBox.critical(self, _("Import Failed"), _("The file is invalid or not supported:\n{details}").format(details=str(e)))
 
     def _show_about(self):
+        features = [
+            _("Follows your Plasma theme (Breeze Light / Dark), icons and fonts"),
+            _("Collections, folders and requests"),
+            _("Environment variables with {{variable}} syntax"),
+            _("Import and export: Bruno, Postman, OpenAPI and KRest JSON"),
+            _("JSON editor with formatting and validation"),
+            _("Non-blocking requests with time and size metrics"),
+        ]
+        items = "".join(f"<li>{html.escape(f)}</li>" for f in features)
         QMessageBox.about(
-            self, "Sobre o KRest",
-            "<h3>KRest</h3>"
-            "<p>Cliente HTTP/REST nativo para o ambiente <b>KDE Plasma</b>.</p>"
-            "<p>Inspirado na usabilidade ágil do <i>Bruno</i> e construído sobre o ecossistema Qt6 / KDE Plasma para herdar totalmente as cores, ícones e temas do seu sistema operacional.</p>"
-            "<p><b>Recursos:</b></p>"
-            "<ul>"
-            "<li>Integração total com Breeze Light / Dark</li>"
-            "<li>Gerenciador de coleções, pastas e requisições</li>"
-            "<li>Suporte a variáveis de ambiente com sintaxe <code>{{variavel}}</code></li>"
-            "<li>Editor com formatação e validação de JSON</li>"
-            "<li>Execução assíncrona não bloqueante e métricas de tempo/tamanho</li>"
-            "</ul>"
+            self, _("About KRest"),
+            f"<h3>KRest {__version__}</h3>"
+            f"<p>{html.escape(_('Native HTTP/REST API client for KDE Plasma.'))}</p>"
+            f"<ul>{items}</ul>"
+            f"<p>{html.escape(_('Inspired by Bruno. KRest is an independent project, not affiliated with or endorsed by Bruno.'))}</p>"
+            f"<p>{html.escape(_('Copyright © 2026 MarleyS439. Free to use; see the LICENSE file.'))}<br>"
+            '<a href="https://github.com/MarleyS439/krest">github.com/MarleyS439/krest</a></p>'
         )
 
     def closeEvent(self, event):

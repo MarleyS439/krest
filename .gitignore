@@ -1,5 +1,22 @@
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Compiled translations (built from po/ by tools/compile_translations.py)
+/locale/
+*.mo
+
+# Local data and secrets: KRest keeps user data in $XDG_DATA_HOME/krest,
+# never in the repository. Never commit exported collections with real tokens.
+collections.json
+environments.json
+session.json
+.env
+.env.*
+*.local.json

@@ -8,14 +8,17 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import pyqtSignal, Qt
 from PyQt6.QtGui import QIcon
+from core.i18n import _
 from core.models import KeyValueItem
 from ui.theme import breeze_icon, create_tool_button
 
 class KeyValueTable(QWidget):
     data_changed = pyqtSignal()
 
-    def __init__(self, key_placeholder="Chave", value_placeholder="Valor", parent=None):
+    def __init__(self, key_placeholder=None, value_placeholder=None, add_label=None, parent=None):
         super().__init__(parent)
+        key_placeholder = key_placeholder or _("Key")
+        value_placeholder = value_placeholder or _("Value")
         self.key_placeholder = key_placeholder
         self.value_placeholder = value_placeholder
 
@@ -26,9 +29,11 @@ class KeyValueTable(QWidget):
         # Table
         self.table = QTableWidget()
         self.table.setColumnCount(4)
-        self.table.setHorizontalHeaderLabels(["Ativo", key_placeholder, value_placeholder, "Ação"])
+        self.table.setHorizontalHeaderLabels([_("On"), key_placeholder, value_placeholder, ""])
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
+        key_width = self.table.horizontalHeader().fontMetrics().horizontalAdvance(key_placeholder) + 32
+        self.table.horizontalHeader().resizeSection(1, max(120, key_width))
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
         self.table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -38,11 +43,11 @@ class KeyValueTable(QWidget):
 
         # Bottom Buttons
         btn_layout = QHBoxLayout()
-        self.add_btn = QPushButton(f"Adicionar {key_placeholder}")
+        self.add_btn = QPushButton(add_label or _("Add"))
         self.add_btn.setIcon(breeze_icon("list-add"))
         self.add_btn.clicked.connect(lambda: self.add_row("", "", True))
 
-        self.clear_btn = QPushButton("Limpar Tudo")
+        self.clear_btn = QPushButton(_("Clear All"))
         self.clear_btn.setIcon(breeze_icon("edit-clear"))
         self.clear_btn.clicked.connect(self.clear_all)
 
@@ -91,7 +96,7 @@ class KeyValueTable(QWidget):
 
             # Remove button
             del_btn = create_tool_button(
-                "edit-delete", "Remover esta linha", fallback_icon="list-remove", size=24
+                "edit-delete", _("Remove this row"), fallback_icon="list-remove", size=24
             )
             del_btn.clicked.connect(lambda _, b=del_btn: self.remove_row_by_button(b))
             self.table.setCellWidget(row_idx, 3, del_btn)
