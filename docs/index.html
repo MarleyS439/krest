@@ -98,7 +98,7 @@
           </div>
 
           <ul class="tech-chips" aria-label="Highlights">
-            <li class="chip"><span class="dot dot-blue"></span> Python · PyQt6 · Breeze</li>
+            <li class="chip"><span class="dot dot-blue"></span> Python · PySide6 · Breeze</li>
             <li class="chip"><span class="dot dot-green"></span> Bruno · Postman · OpenAPI</li>
             <li class="chip"><span class="dot dot-purple"></span> <span data-i18n="chipPrivacy">No account or telemetry</span></li>
             <li class="chip"><span class="dot dot-orange"></span> <span data-i18n="chipLang">English &amp; Português</span></li>
@@ -141,7 +141,7 @@
           <span class="section-eyebrow" data-i18n="featEyebrow">What it does</span>
           <h2 data-i18n="featTitle">Everything you need to build, send and organize requests</h2>
           <p data-i18n="featSub">
-            Inspired by the usability of Bruno, made with Python and PyQt6 for the Plasma desktop. KRest is an independent project, not affiliated with or endorsed by Bruno.
+            Inspired by the usability of Bruno, made with Python and PySide6 for the Plasma desktop. KRest is an independent project, not affiliated with or endorsed by Bruno.
           </p>
         </div>
 
@@ -406,7 +406,7 @@ Authorization: Bearer demo-token-123</code></pre>
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow" data-i18n="reqEyebrow">Requirements</span>
-          <h2 data-i18n="reqTitle">Python 3.9 or newer with PyQt6, requests and PyYAML</h2>
+          <h2 data-i18n="reqTitle">Python 3.9 or newer with PySide6, requests and PyYAML</h2>
           <p data-i18n="reqSub">If something is missing, the installer prints the exact command for your distribution.</p>
         </div>
 
@@ -425,23 +425,23 @@ Authorization: Bearer demo-token-123</code></pre>
               </tr>
               <tr>
                 <td><strong>Arch Linux, CachyOS, EndeavourOS, Manjaro</strong></td>
-                <td><code>sudo pacman -S --needed python-pyqt6 python-requests python-yaml</code></td>
+                <td><code>sudo pacman -S --needed pyside6 python-requests python-yaml</code></td>
               </tr>
               <tr>
                 <td><strong>Debian, Ubuntu, KDE neon</strong></td>
-                <td><code>sudo apt install python3-pyqt6 python3-requests python3-yaml</code></td>
+                <td><code>sudo apt install python3-pyside6.qtwidgets python3-requests python3-yaml</code></td>
               </tr>
               <tr>
                 <td><strong>Fedora</strong></td>
-                <td><code>sudo dnf install python3-pyqt6 python3-requests python3-pyyaml</code></td>
+                <td><code>sudo dnf install python3-pyside6 python3-requests python3-pyyaml</code></td>
               </tr>
               <tr>
                 <td><strong>openSUSE</strong></td>
-                <td><code>sudo zypper install python3-PyQt6 python3-requests python3-PyYAML</code></td>
+                <td><code>sudo zypper install python3-pyside6 python3-requests python3-PyYAML</code></td>
               </tr>
               <tr>
                 <td><strong data-i18n="rVenvLabel">Without system packages</strong></td>
-                <td data-i18n-html="rVenvVal">With <code>--venv</code>, only the missing modules come from pip, into a private environment inside <code>~/.local/lib/krest</code>. A PyQt6 installed from pip brings its own Qt and looks less native.</td>
+                <td data-i18n-html="rVenvVal">With <code>--venv</code>, only the missing modules come from pip, into a private environment inside <code>~/.local/lib/krest</code>. A PySide6 installed from pip brings its own Qt and looks less native.</td>
               </tr>
               <tr>
                 <td><strong data-i18n="rLangLabel">Language</strong></td>

@@ -98,7 +98,7 @@ case "$DATA_HOME" in /*) ;; *) DATA_HOME="$HOME/.local/share" ;; esac
 USER_DATA_DIR="$DATA_HOME/krest"
 
 # Files and folders of the app itself, inside $APP_DIR (the venv is kept on reinstall).
-APP_ITEMS="main.py core ui po data tools LICENSE README.md README.pt-BR.md pyproject.toml"
+APP_ITEMS="main.py core ui po data tools LICENSE THIRD-PARTY-NOTICES.md README.md README.pt-BR.md pyproject.toml"
 
 run() {
   if [ "$DRY_RUN" = 1 ]; then
@@ -159,16 +159,16 @@ detect_distro() {
 # package_for <module>
 package_for() {
   case "$DISTRO_FAMILY:$1" in
-    arch:python) echo python ;;          arch:PyQt6) echo python-pyqt6 ;;
+    arch:python) echo python ;;          arch:PySide6) echo pyside6 ;;
     arch:requests) echo python-requests ;; arch:yaml) echo python-yaml ;;
     arch:venv) echo python ;;
-    debian:python) echo python3 ;;       debian:PyQt6) echo python3-pyqt6 ;;
+    debian:python) echo python3 ;;       debian:PySide6) echo "python3-pyside6.qtwidgets" ;;
     debian:requests) echo python3-requests ;; debian:yaml) echo python3-yaml ;;
     debian:venv) echo python3-venv ;;
-    fedora:python) echo python3 ;;       fedora:PyQt6) echo python3-pyqt6 ;;
+    fedora:python) echo python3 ;;       fedora:PySide6) echo python3-pyside6 ;;
     fedora:requests) echo python3-requests ;; fedora:yaml) echo python3-pyyaml ;;
     fedora:venv) echo python3 ;;
-    suse:python) echo python3 ;;         suse:PyQt6) echo python3-PyQt6 ;;
+    suse:python) echo python3 ;;         suse:PySide6) echo python3-pyside6 ;;
     suse:requests) echo python3-requests ;; suse:yaml) echo python3-PyYAML ;;
     suse:venv) echo python3 ;;
     *) echo "$1" ;;
@@ -182,7 +182,7 @@ install_command() {
     debian) echo "sudo apt install $pkgs" ;;
     fedora) echo "sudo dnf install $pkgs" ;;
     suse) echo "sudo zypper install $pkgs" ;;
-    *) echo "Install with your package manager: $pkgs (Python 3 modules: PyQt6, requests, PyYAML)" ;;
+    *) echo "Install with your package manager: $pkgs (Python 3 modules: PySide6, requests, PyYAML)" ;;
   esac
 }
 
@@ -198,9 +198,9 @@ check_python() {
 check_modules() {
   local py="$1" mod
   MISSING_MODULES=""
-  for mod in PyQt6 requests yaml; do
+  for mod in PySide6 requests yaml; do
     local stmt="import $mod"
-    [ "$mod" = PyQt6 ] && stmt="import PyQt6.QtWidgets"
+    [ "$mod" = PySide6 ] && stmt="import PySide6.QtWidgets"
     if ! "$py" -c "$stmt" >/dev/null 2>&1; then
       MISSING_MODULES="$MISSING_MODULES $mod"
     fi

@@ -4,7 +4,7 @@
 # collection. Requests go to a small sample API served on 127.0.0.1 by the
 # capture script itself, so no internet access is needed.
 # A throwaway HOME is used: your own settings and data are never read or changed.
-# Needs: python3 with PyQt6/requests/PyYAML, KDE Breeze (style + color schemes),
+# Needs: python3 with PySide6/requests/PyYAML, KDE Breeze (style + color schemes),
 # dbus-run-session. Optional: ImageMagick (strips metadata).
 # Usage: tools/screenshots.sh
 set -euo pipefail

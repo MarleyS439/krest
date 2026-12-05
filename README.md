@@ -6,7 +6,7 @@
     <img src="https://img.shields.io/badge/version-1.0.0-1D99F3.svg" alt="Version 1.0.0" />
     <img src="https://img.shields.io/badge/Desktop-KDE%20Plasma%206-1D99F3.svg" alt="KDE Plasma 6" />
     <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg" alt="Python 3.9+" />
-    <img src="https://img.shields.io/badge/Qt-PyQt6-41CD52.svg" alt="PyQt6" />
+    <img src="https://img.shields.io/badge/Qt-PySide6-41CD52.svg" alt="PySide6" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Proprietary%2C%20free%20to%20use-lightgrey.svg" alt="License: proprietary, free to use" /></a>
   </p>
   <p>
@@ -19,7 +19,7 @@
 
 ---
 
-**KRest** is a lightweight API client for **KDE Plasma** (**Python / PyQt6 / Breeze**). Organize requests in collections, switch between environments, reuse values with `{{variables}}`, and import or export Bruno, Postman and OpenAPI collections. It uses your Plasma theme, icons and fonts, in Breeze Light and Breeze Dark.
+**KRest** is a lightweight API client for **KDE Plasma** (**Python / PySide6 / Breeze**). Organize requests in collections, switch between environments, reuse values with `{{variables}}`, and import or export Bruno, Postman and OpenAPI collections. It uses your Plasma theme, icons and fonts, in Breeze Light and Breeze Dark.
 
 KRest is inspired by the usability of [Bruno](https://www.usebruno.com/). It is an independent project, not affiliated with or endorsed by Bruno.
 
@@ -64,16 +64,16 @@ curl -fsSL https://raw.githubusercontent.com/MarleyS439/krest/main/install.sh | 
 
 ### Requirements
 
-Python 3.9 or newer with **PyQt6**, **requests** and **PyYAML**. If something is missing, the installer prints the exact command for your distribution:
+Python 3.9 or newer with **PySide6**, **requests** and **PyYAML**. If something is missing, the installer prints the exact command for your distribution:
 
 | Distribution | Command |
 | --- | --- |
-| Arch Linux, CachyOS, EndeavourOS, Manjaro | `sudo pacman -S --needed python-pyqt6 python-requests python-yaml` |
-| Debian, Ubuntu, KDE neon | `sudo apt install python3-pyqt6 python3-requests python3-yaml` |
-| Fedora | `sudo dnf install python3-pyqt6 python3-requests python3-pyyaml` |
-| openSUSE | `sudo zypper install python3-PyQt6 python3-requests python3-PyYAML` |
+| Arch Linux, CachyOS, EndeavourOS, Manjaro | `sudo pacman -S --needed pyside6 python-requests python-yaml` |
+| Debian, Ubuntu, KDE neon | `sudo apt install python3-pyside6.qtwidgets python3-requests python3-yaml` |
+| Fedora | `sudo dnf install python3-pyside6 python3-requests python3-pyyaml` |
+| openSUSE | `sudo zypper install python3-pyside6 python3-requests python3-PyYAML` |
 
-The system packages are recommended: they use your system's Qt, so KRest gets the Breeze style and Plasma integration. With `--venv`, modules that are already installed on the system are still used and only the missing ones come from pip; a PyQt6 installed from pip brings its own Qt and looks less native.
+The system packages are recommended: they use your system's Qt, so KRest gets the Breeze style and Plasma integration. With `--venv`, modules that are already installed on the system are still used and only the missing ones come from pip; a PySide6 installed from pip brings its own Qt and looks less native.
 
 ## Features
 
@@ -166,4 +166,4 @@ Copyright © 2026 MarleyS439. All rights reserved.
 
 KRest is **proprietary software**. Anyone, including companies, may download it and install and use it for free, on any number of computers. Redistributing it (including on the AUR, Flathub or app stores), selling it, modifying it, creating derivative versions or reusing the code in other projects is **not** allowed without written permission. The source code is public for reference and security review only. See [LICENSE](LICENSE) for the full terms; to ask for other permissions, open an issue.
 
-Third-party components used by KRest (Qt, PyQt6, requests, PyYAML) remain under their own licenses. Bruno, Postman and OpenAPI are trademarks of their respective owners and are mentioned only to describe compatibility.
+Third-party components used by KRest (Qt, PySide6, requests, PyYAML) remain under their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Bruno, Postman and OpenAPI are trademarks of their respective owners and are mentioned only to describe compatibility.

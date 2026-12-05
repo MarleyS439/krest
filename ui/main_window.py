@@ -4,13 +4,13 @@ Main Window for KRest.
 import html
 import os
 import json
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QWidget, QVBoxLayout, QHBoxLayout,
     QComboBox, QPushButton, QLabel, QFileDialog, QMessageBox,
     QToolBar, QStatusBar
 )
-from PyQt6.QtCore import Qt, QTimer, QSize
-from PyQt6.QtGui import QIcon, QAction
+from PySide6.QtCore import Qt, QTimer, QSize
+from PySide6.QtGui import QIcon, QAction
 
 from core import __version__
 from core.i18n import _

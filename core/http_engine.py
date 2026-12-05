@@ -5,7 +5,7 @@ import time
 import json
 import urllib.parse
 from typing import Optional
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 import requests
 from requests.auth import HTTPBasicAuth
 
@@ -14,8 +14,8 @@ from core.env_engine import EnvironmentEngine
 from core.i18n import _
 
 class HttpWorker(QThread):
-    finished = pyqtSignal(ResponseData)
-    error = pyqtSignal(str)
+    finished = Signal(ResponseData)
+    error = Signal(str)
 
     def __init__(self, request_item: RequestItem, env_engine: EnvironmentEngine, timeout: int = 30, verify_ssl: bool = True):
         super().__init__()

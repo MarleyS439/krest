@@ -3,13 +3,13 @@ Request Editor Panel with Method, URL, Params, Headers, Body, and Auth.
 """
 import json
 import urllib.parse
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QPushButton,
     QTabWidget, QRadioButton, QButtonGroup, QPlainTextEdit, QLabel,
     QSpinBox, QCheckBox, QMenu, QFormLayout, QFrame
 )
-from PyQt6.QtCore import pyqtSignal, Qt
-from PyQt6.QtGui import QIcon, QFont
+from PySide6.QtCore import Signal, Qt
+from PySide6.QtGui import QIcon, QFont
 
 from core.i18n import _
 from core.models import RequestItem, KeyValueItem
@@ -18,9 +18,9 @@ from ui.key_value_table import KeyValueTable
 from ui.theme import get_method_color, breeze_icon
 
 class RequestPanel(QWidget):
-    send_requested = pyqtSignal()
-    cancel_requested = pyqtSignal()
-    request_changed = pyqtSignal()
+    send_requested = Signal()
+    cancel_requested = Signal()
+    request_changed = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)

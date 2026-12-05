@@ -2,8 +2,8 @@
 Theme-aware Syntax Highlighter for JSON and HTTP Bodies in Qt6.
 """
 import re
-from PyQt6.QtGui import QSyntaxHighlighter, QTextCharFormat, QColor, QFont
-from PyQt6.QtWidgets import QApplication
+from PySide6.QtGui import QSyntaxHighlighter, QTextCharFormat, QColor, QFont
+from PySide6.QtWidgets import QApplication
 
 class JsonSyntaxHighlighter(QSyntaxHighlighter):
     def __init__(self, parent=None):

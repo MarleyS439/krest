@@ -3,13 +3,13 @@ Sidebar with Collections, Requests Tree, Filter and Bruno-like Badges.
 """
 import uuid
 from typing import List, Optional
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QTreeWidget, QTreeWidgetItem,
     QLineEdit, QPushButton, QMenu, QInputDialog, QMessageBox, QFileDialog,
     QLabel, QStyledItemDelegate, QStyle
 )
-from PyQt6.QtCore import pyqtSignal, Qt
-from PyQt6.QtGui import QIcon, QPainter, QColor, QFont, QPen
+from PySide6.QtCore import Signal, Qt
+from PySide6.QtGui import QIcon, QPainter, QColor, QFont, QPen
 
 from core.i18n import _
 from core.models import CollectionFolder, RequestItem
@@ -61,10 +61,10 @@ class RequestItemDelegate(QStyledItemDelegate):
             super().paint(painter, option, index)
 
 class Sidebar(QWidget):
-    request_selected = pyqtSignal(object)  # RequestItem
-    collections_changed = pyqtSignal()
-    import_requested = pyqtSignal()
-    export_folder_requested = pyqtSignal(object)  # CollectionFolder
+    request_selected = Signal(object)  # RequestItem
+    collections_changed = Signal()
+    import_requested = Signal()
+    export_folder_requested = Signal(object)  # CollectionFolder
 
     def __init__(self, parent=None):
         super().__init__(parent)

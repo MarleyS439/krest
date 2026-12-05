@@ -22,7 +22,7 @@ def _install_qt_translations(app, language: str):
     """Translate Qt's own strings (standard buttons, input dialogs) to match."""
     if language == "en":
         return []
-    from PyQt6.QtCore import QLibraryInfo, QLocale, QTranslator
+    from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
 
     QLocale.setDefault(QLocale(language))
     translators = []
@@ -43,8 +43,8 @@ def main():
 
     language = i18n.setup()
 
-    from PyQt6.QtGui import QIcon
-    from PyQt6.QtWidgets import QApplication
+    from PySide6.QtGui import QIcon
+    from PySide6.QtWidgets import QApplication
 
     from ui.main_window import MainWindow
 

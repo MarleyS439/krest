@@ -2,13 +2,13 @@
 Response Viewer Panel with Status Badge, Timing, Size, Search, Pretty JSON, and Headers.
 """
 import json
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QTabWidget,
     QPlainTextEdit, QTableWidget, QTableWidgetItem,
     QHeaderView, QLineEdit, QFrame, QApplication
 )
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QFont, QTextDocument, QTextCursor, QKeySequence, QShortcut
+from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtGui import QFont, QTextDocument, QTextCursor, QKeySequence, QShortcut
 
 from core.i18n import _
 from core.models import ResponseData
@@ -43,7 +43,7 @@ def _create_metric_pill(icon_name: str, fallback_icon: str = "") -> tuple[QFrame
 
 
 class ResponsePanel(QWidget):
-    expand_toggled = pyqtSignal(bool)
+    expand_toggled = Signal(bool)
 
     def __init__(self, parent=None):
         super().__init__(parent)

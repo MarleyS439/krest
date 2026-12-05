@@ -1,1 +1,1 @@
-"""KRest user interface (PyQt6 widgets)."""
+"""KRest user interface (PySide6 widgets)."""

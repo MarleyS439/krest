@@ -152,9 +152,9 @@ def main():
     start_server()
     seed_data()
 
-    from PyQt6.QtCore import QEventLoop, QPoint, QTimer
-    from PyQt6.QtGui import QColor, QIcon, QPainter, QPen
-    from PyQt6.QtWidgets import QApplication
+    from PySide6.QtCore import QEventLoop, QPoint, QTimer
+    from PySide6.QtGui import QColor, QIcon, QPainter, QPen
+    from PySide6.QtWidgets import QApplication
 
     app = QApplication(sys.argv)
     app.setApplicationName("KRest")

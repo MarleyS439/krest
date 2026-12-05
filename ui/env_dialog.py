@@ -2,12 +2,12 @@
 Environment and Variables Management Dialog for KRest.
 """
 from typing import List
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QDialog, QWidget, QVBoxLayout, QHBoxLayout, QListWidget, QListWidgetItem,
     QPushButton, QLabel, QInputDialog, QMessageBox, QSplitter
 )
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QIcon
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QIcon
 
 from core.i18n import _
 from core.models import Environment, KeyValueItem

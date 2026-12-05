@@ -9,7 +9,7 @@ description = "Native HTTP/REST API client for KDE Plasma, inspired by Bruno (no
 readme = "README.md"
 requires-python = ">=3.9"
 license = "LicenseRef-KRest-Proprietary"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
 authors = [{ name = "MarleyS439" }]
 keywords = ["http", "rest", "api", "client", "kde", "plasma", "qt"]
 classifiers = [
@@ -24,7 +24,7 @@ classifiers = [
     "Topic :: Software Development :: Testing",
 ]
 dependencies = [
-    "PyQt6>=6.4",
+    "PySide6>=6.6",
     "requests>=2.25",
     "PyYAML>=5.4",
 ]

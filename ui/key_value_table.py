@@ -2,18 +2,18 @@
 Reusable Key-Value Table Widget for Params and Headers with Enabled Checkbox.
 """
 from typing import List
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem,
     QPushButton, QHeaderView, QCheckBox, QAbstractItemView
 )
-from PyQt6.QtCore import pyqtSignal, Qt
-from PyQt6.QtGui import QIcon
+from PySide6.QtCore import Signal, Qt
+from PySide6.QtGui import QIcon
 from core.i18n import _
 from core.models import KeyValueItem
 from ui.theme import breeze_icon, create_tool_button
 
 class KeyValueTable(QWidget):
-    data_changed = pyqtSignal()
+    data_changed = Signal()
 
     def __init__(self, key_placeholder=None, value_placeholder=None, add_label=None, parent=None):
         super().__init__(parent)
